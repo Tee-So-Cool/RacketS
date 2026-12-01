@@ -87,6 +87,34 @@ const cases = [
       search('AX99-P').join() === 'yonex-astrox-99-pro-2021' &&
       search('AX 99-P').join() === 'yonex-astrox-99-pro-2021';
   }],
+  ['ไม้ที่ตรวจ ธ.ค. 2026 ค้นได้จากรหัส และเพดานเอ็นอยู่กับเวตและตลาดต้นทาง', () => {
+    const targets = [
+      ['AYPX001', 'li-ning-axforce-x-shape', '3U', 31, 'TW'],
+      ['AYPW003-5', 'li-ning-bladex-800-speed', '5U', 29, 'CN'],
+      ['AYPW005-4', 'li-ning-bladex-800-power', '4U', 30, 'TW'],
+      ['AYPW051', 'li-ning-bladex-880-shida', '4U', 30, 'IN'],
+      ['ARS-7100', 'victor-auraspeed-7100', '4U', 30, 'TH'],
+      ['ARS-PGS CI', 'victor-auraspeed-pegasus-ci', '4U', 28, 'MY'],
+      ['ARS-PANTHER C', 'victor-auraspeed-panther-c', '3U', 29, 'SG'],
+      ['NF-X5GE', 'yonex-nanoflare-x5', '4U', 27, 'US'],
+    ];
+    return targets.every(([query, id, weight, maximum, market]) => {
+      const [r] = RS_TEST.searchList(RACKETS, query);
+      if (r?.id !== id) return false;
+      const rating = RS_TEST.exactWeightRating(r, weight);
+      return rating.status === 'rated' && rating.rating.range[1] === maximum &&
+        rating.proof?.entries.some(row => row.market === market && row.weight === weight);
+    });
+  }],
+  ['BladeX 800 เว้นค่าที่ต่างตามแหล่งและใช้ราคาที่พบในไทย', () => {
+    const speed = R('Li-Ning BladeX 800 Speed'), power = R('Li-Ning BladeX 800 Power');
+    return !speed.flex && !speed.price && !power.balance && !power.flex && power.price === 6290;
+  }],
+  ['ร้านไทย Next5 เปิดเฉพาะลิงก์หน้าสินค้าตรงรุ่น', () => {
+    const r = R('Victor Auraspeed 7100');
+    return RS_TEST.thaiRacketListing(r) === r.shopUrl &&
+      !RS_TEST.thaiRacketListing({ shopUrl: 'https://next5badminton.com/Products?categoryId=1' });
+  }],
   ['Astrox 99 Game ปี 2021 มี 3U ส่วน Game ปี 2025 มี 4U ตามตารางของแต่ละรุ่น', () => {
     const oldGame = R('Yonex Astrox 99 Game (2021)'), newGame = R('Yonex Astrox 99 Game');
     return oldGame.weights.includes('3U') && oldGame.tensionByWeight?.['3U']?.[1] === 29 &&

@@ -267,9 +267,9 @@
     if (query.generation && query.generation !== item.generation) return 0;
     // Product codes are exact, so an older AX99-P cannot match the newer 3AX99-P.
     if (query.code && item.codes.includes(query.code)) return query.words.length * 3 + 1;
+    if (item.names.some(name => name.label === query.text || name.fullLabel === query.text)) return query.words.length * 3 + 1;
     if (query.codeOnly) return 0;
     if (!query.words.length) return 1;
-    if (item.names.some(name => name.label === query.text || name.fullLabel === query.text)) return query.words.length * 3 + 1;
     return item.names.reduce((best, name) => Math.max(best, matchName(name, query.words, query.generation > 0)), 0);
   }
   const searchList = (list, q) => {
@@ -667,6 +667,7 @@
       try { url = new URL(value); } catch { return false; }
       const host = url.hostname.replace(/^www\./, '');
       if (host === 'badmintonplaza.com') return /^\d+$/.test(url.searchParams.get('products_id') || '');
+      if (host === 'next5badminton.com') return /^\/product\/[^/]+\/?$/.test(url.pathname);
       if (host === 'shopee.co.th') return /^\/product\/\d+\/\d+\/?$|[.-]i\.\d+\.\d+\/?$/i.test(url.pathname);
       return host.endsWith('.co.th') && /[^/]/.test(url.pathname) && !/^\/(?:search|category|collections?)(?:\/|$)/i.test(url.pathname);
     }) || '';
