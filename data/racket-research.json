@@ -2209,5 +2209,609 @@
     "checkedOn": "2026-11-25"
    }
   ]
+ },
+ "li-ning-axforce-x-shape": {
+  "racketId": "li-ning-axforce-x-shape",
+  "modelCode": "AYPX001",
+  "market": "TW",
+  "evidence": [
+   {
+    "field": "modelCode",
+    "market": "VN",
+    "value": "AYPX001",
+    "status": "confirmed",
+    "sourceCode": "AYPX001",
+    "source": "https://www.votcaulongchinhhang.vn/lining-axforce-x-shape-aypx001",
+    "sourceType": "retailer",
+    "locator": "Mô tả chi tiết → AXFORCE X-SHAPE AYPX001",
+    "checkedOn": "2026-12-01"
+   },
+   {
+    "field": "modelCode",
+    "market": "BE",
+    "value": "AYPX001",
+    "status": "confirmed",
+    "sourceCode": "AYPX001-46",
+    "source": "https://www.badmintonplanet.eu/li-ning-axforce-x-shape-4u-g6",
+    "sourceType": "retailer",
+    "locator": "SKU → AYPX001-46",
+    "checkedOn": "2026-12-01"
+   },
+   {
+    "field": "year",
+    "market": "GLOBAL",
+    "value": 2026,
+    "status": "confirmed",
+    "sourceCode": "AYPX001",
+    "source": "https://m.facebook.com/UF.lining/posts/pfbid02pAH8TzubBDhQKxh4Lb9RVsqfYWe2bePqaNXCspZJEQy5BMcEYqsDVVVQybVwjktil",
+    "sourceType": "distributor",
+    "locator": "25 Nov 2026 → 12/1 全球同步上市",
+    "checkedOn": "2026-12-01"
+   },
+   {
+    "field": "availableOn",
+    "market": "GLOBAL",
+    "value": "2026-12-01",
+    "status": "confirmed",
+    "sourceCode": "AYPX001",
+    "source": "https://m.facebook.com/UF.lining/posts/pfbid02pAH8TzubBDhQKxh4Lb9RVsqfYWe2bePqaNXCspZJEQy5BMcEYqsDVVVQybVwjktil",
+    "sourceType": "distributor",
+    "locator": "25 Nov 2026 → 12/1 全球同步上市",
+    "checkedOn": "2026-12-01"
+   },
+   {
+    "field": "weights",
+    "market": "TW",
+    "value": [
+     "3U",
+     "4U"
+    ],
+    "status": "confirmed",
+    "sourceCode": "AYPX001",
+    "source": "https://m.facebook.com/UF.lining/posts/pfbid02pAH8TzubBDhQKxh4Lb9RVsqfYWe2bePqaNXCspZJEQy5BMcEYqsDVVVQybVwjktil",
+    "sourceType": "distributor",
+    "locator": "25 Nov 2026 → 產品規格 → weight/grip",
+    "checkedOn": "2026-12-01"
+   },
+   {
+    "field": "tension",
+    "market": "TW",
+    "weight": "3U",
+    "unit": "lbs",
+    "value": [
+     null,
+     31
+    ],
+    "status": "confirmed",
+    "sourceCode": "AYPX001",
+    "source": "https://m.facebook.com/UF.lining/posts/pfbid02pAH8TzubBDhQKxh4Lb9RVsqfYWe2bePqaNXCspZJEQy5BMcEYqsDVVVQybVwjktil",
+    "sourceType": "distributor",
+    "locator": "25 Nov 2026 → 產品規格 → string tension, 3U",
+    "checkedOn": "2026-12-01"
+   },
+   {
+    "field": "tension",
+    "market": "TW",
+    "weight": "4U",
+    "unit": "lbs",
+    "value": [
+     null,
+     30
+    ],
+    "status": "confirmed",
+    "sourceCode": "AYPX001",
+    "source": "https://m.facebook.com/UF.lining/posts/pfbid02pAH8TzubBDhQKxh4Lb9RVsqfYWe2bePqaNXCspZJEQy5BMcEYqsDVVVQybVwjktil",
+    "sourceType": "distributor",
+    "locator": "25 Nov 2026 → 產品規格 → string tension, 4U",
+    "checkedOn": "2026-12-01"
+   }
+  ]
+ },
+ "li-ning-bladex-800-speed": {
+  "racketId": "li-ning-bladex-800-speed",
+  "modelCode": "AYPW003",
+  "market": "CN",
+  "evidence": [
+   {
+    "field": "modelCode",
+    "market": "CN",
+    "value": "AYPW003",
+    "status": "confirmed",
+    "sourceCode": "AYPW003",
+    "source": "https://www.shopnings.com/pub/media/descriptions/2026ssbadmintongear.pdf#page=9",
+    "sourceType": "catalog",
+    "locator": "PDF page 9 → BladeX 800 SPEED → model code",
+    "checkedOn": "2026-12-01"
+   },
+   {
+    "field": "weights",
+    "market": "CN",
+    "value": [
+     "3U",
+     "4U",
+     "5U"
+    ],
+    "status": "confirmed",
+    "sourceCode": "AYPW003",
+    "source": "https://www.shopnings.com/pub/media/descriptions/2026ssbadmintongear.pdf#page=9",
+    "sourceType": "catalog",
+    "locator": "PDF page 9 → BladeX 800 SPEED → weight/grip",
+    "checkedOn": "2026-12-01"
+   },
+   {
+    "field": "tension",
+    "market": "CN",
+    "weight": "3U",
+    "unit": "lbs",
+    "value": [
+     null,
+     31
+    ],
+    "status": "confirmed",
+    "sourceCode": "AYPW003",
+    "source": "https://www.shopnings.com/pub/media/descriptions/2026ssbadmintongear.pdf#page=9",
+    "sourceType": "catalog",
+    "locator": "PDF page 9 → BladeX 800 SPEED → string tension, 3U",
+    "checkedOn": "2026-12-01"
+   },
+   {
+    "field": "tension",
+    "market": "CN",
+    "weight": "4U",
+    "unit": "lbs",
+    "value": [
+     null,
+     30
+    ],
+    "status": "confirmed",
+    "sourceCode": "AYPW003",
+    "source": "https://www.shopnings.com/pub/media/descriptions/2026ssbadmintongear.pdf#page=9",
+    "sourceType": "catalog",
+    "locator": "PDF page 9 → BladeX 800 SPEED → string tension, 4U",
+    "checkedOn": "2026-12-01"
+   },
+   {
+    "field": "tension",
+    "market": "CN",
+    "weight": "5U",
+    "unit": "lbs",
+    "value": [
+     null,
+     29
+    ],
+    "status": "confirmed",
+    "sourceCode": "AYPW003",
+    "source": "https://www.shopnings.com/pub/media/descriptions/2026ssbadmintongear.pdf#page=9",
+    "sourceType": "catalog",
+    "locator": "PDF page 9 → BladeX 800 SPEED → string tension, 5U",
+    "checkedOn": "2026-12-01"
+   },
+   {
+    "field": "year",
+    "market": "GLOBAL",
+    "value": 2025,
+    "status": "confirmed",
+    "sourceCode": "AYPW003",
+    "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0422/2026042200804.pdf#page=31",
+    "sourceType": "manufacturer",
+    "locator": "2025 Annual Report p.29 → New launches → Shadow 800SPEED",
+    "checkedOn": "2026-12-01"
+   }
+  ]
+ },
+ "li-ning-bladex-800-power": {
+  "racketId": "li-ning-bladex-800-power",
+  "modelCode": "AYPW005",
+  "market": "TW",
+  "evidence": [
+   {
+    "field": "modelCode",
+    "market": "TW",
+    "value": "AYPW005",
+    "status": "confirmed",
+    "sourceCode": "AYPW005",
+    "source": "https://www.liningtw.com/products/aypw005",
+    "sourceType": "distributor",
+    "locator": "BladeX 800 POWER → 產品規格 → model code",
+    "checkedOn": "2026-12-01"
+   },
+   {
+    "field": "weights",
+    "market": "TW",
+    "value": [
+     "3U",
+     "4U",
+     "5U"
+    ],
+    "status": "confirmed",
+    "sourceCode": "AYPW005",
+    "source": "https://www.liningtw.com/products/aypw005",
+    "sourceType": "distributor",
+    "locator": "BladeX 800 POWER → 產品規格 → weight/grip",
+    "checkedOn": "2026-12-01"
+   },
+   {
+    "field": "tension",
+    "market": "TW",
+    "weight": "3U",
+    "unit": "lbs",
+    "value": [
+     null,
+     31
+    ],
+    "status": "confirmed",
+    "sourceCode": "AYPW005",
+    "source": "https://www.liningtw.com/products/aypw005",
+    "sourceType": "distributor",
+    "locator": "BladeX 800 POWER → 產品規格 → string tension, 3U",
+    "checkedOn": "2026-12-01"
+   },
+   {
+    "field": "tension",
+    "market": "TW",
+    "weight": "4U",
+    "unit": "lbs",
+    "value": [
+     null,
+     30
+    ],
+    "status": "confirmed",
+    "sourceCode": "AYPW005",
+    "source": "https://www.liningtw.com/products/aypw005",
+    "sourceType": "distributor",
+    "locator": "BladeX 800 POWER → 產品規格 → string tension, 4U",
+    "checkedOn": "2026-12-01"
+   },
+   {
+    "field": "tension",
+    "market": "TW",
+    "weight": "5U",
+    "unit": "lbs",
+    "value": [
+     null,
+     29
+    ],
+    "status": "confirmed",
+    "sourceCode": "AYPW005",
+    "source": "https://www.liningtw.com/products/aypw005",
+    "sourceType": "distributor",
+    "locator": "BladeX 800 POWER → 產品規格 → string tension, 5U",
+    "checkedOn": "2026-12-01"
+   },
+   {
+    "field": "modelCode",
+    "market": "TH",
+    "value": "AYPW005",
+    "status": "confirmed",
+    "sourceCode": "AYPW005",
+    "source": "https://www.badmintonplaza.com/product_info.php?products_id=4974",
+    "sourceType": "retailer",
+    "locator": "Title → BladeX 800 POWER (AYPW005)",
+    "checkedOn": "2026-12-01"
+   },
+   {
+    "field": "year",
+    "market": "GLOBAL",
+    "value": 2025,
+    "status": "confirmed",
+    "sourceCode": "AYPW005",
+    "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0422/2026042200804.pdf#page=31",
+    "sourceType": "manufacturer",
+    "locator": "2025 Annual Report p.29 → New launches → Shadow 800POWER",
+    "checkedOn": "2026-12-01"
+   }
+  ]
+ },
+ "li-ning-bladex-880-shida": {
+  "racketId": "li-ning-bladex-880-shida",
+  "modelCode": "AYPW051",
+  "market": "IN",
+  "evidence": [
+   {
+    "field": "modelCode",
+    "market": "IN",
+    "value": "AYPW051",
+    "status": "confirmed",
+    "sourceCode": "AYPW051-4",
+    "source": "https://in.lining.studio/products/bladex-880-shida",
+    "sourceType": "distributor",
+    "locator": "Details → Product Type AYPW051-4 → model code",
+    "checkedOn": "2026-12-01"
+   },
+   {
+    "field": "weights",
+    "market": "IN",
+    "value": [
+     "4U"
+    ],
+    "status": "confirmed",
+    "sourceCode": "AYPW051-4",
+    "source": "https://in.lining.studio/products/bladex-880-shida",
+    "sourceType": "distributor",
+    "locator": "Details → Product Type AYPW051-4 → weight/grip",
+    "checkedOn": "2026-12-01"
+   },
+   {
+    "field": "tension",
+    "market": "IN",
+    "weight": "4U",
+    "unit": "lbs",
+    "value": [
+     null,
+     30
+    ],
+    "status": "confirmed",
+    "sourceCode": "AYPW051-4",
+    "source": "https://in.lining.studio/products/bladex-880-shida",
+    "sourceType": "distributor",
+    "locator": "Details → Product Type AYPW051-4 → string tension, 4U",
+    "checkedOn": "2026-12-01"
+   },
+   {
+    "field": "year",
+    "market": "GLOBAL",
+    "value": 2026,
+    "status": "confirmed",
+    "sourceCode": "AYPW051",
+    "source": "https://doc.irasia.com/listco/hk/lining/interim/ir344214-ew_02331ir_20082026.pdf#page=24",
+    "sourceType": "manufacturer",
+    "locator": "Interim Report p.22 → H1 newly launched Fengying 880",
+    "checkedOn": "2026-12-01"
+   }
+  ]
+ },
+ "victor-auraspeed-7100": {
+  "racketId": "victor-auraspeed-7100",
+  "modelCode": "ARS-7100",
+  "market": "TH",
+  "evidence": [
+   {
+    "field": "modelCode",
+    "market": "TH",
+    "value": "ARS-7100",
+    "status": "confirmed",
+    "sourceCode": "ARS-7100",
+    "source": "https://next5badminton.com/product/victor-%E0%B9%84%E0%B8%A1%E0%B9%89%E0%B9%81%E0%B8%9A%E0%B8%94%E0%B8%A1%E0%B8%99%E0%B8%95%E0%B8%99%E0%B8%A3%E0%B8%99-auraspeed-7100-ars-7100-%E0%B9%81%E0%B8%96%E0%B8%A1-%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99-%E0%B8%81%E0%B8%A3%E0%B8%9B-%E0%B8%8B%E0%B8%AD%E0%B8%87",
+    "sourceType": "retailer",
+    "locator": "รายละเอียดสินค้า → ARS-7100 → model code",
+    "checkedOn": "2026-12-01"
+   },
+   {
+    "field": "weights",
+    "market": "TH",
+    "value": [
+     "4U"
+    ],
+    "status": "confirmed",
+    "sourceCode": "ARS-7100",
+    "source": "https://next5badminton.com/product/victor-%E0%B9%84%E0%B8%A1%E0%B9%89%E0%B9%81%E0%B8%9A%E0%B8%94%E0%B8%A1%E0%B8%99%E0%B8%95%E0%B8%99%E0%B8%A3%E0%B8%99-auraspeed-7100-ars-7100-%E0%B9%81%E0%B8%96%E0%B8%A1-%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99-%E0%B8%81%E0%B8%A3%E0%B8%9B-%E0%B8%8B%E0%B8%AD%E0%B8%87",
+    "sourceType": "retailer",
+    "locator": "รายละเอียดสินค้า → ARS-7100 → weight/grip",
+    "checkedOn": "2026-12-01"
+   },
+   {
+    "field": "tension",
+    "market": "TH",
+    "weight": "4U",
+    "unit": "lbs",
+    "value": [
+     null,
+     30
+    ],
+    "status": "confirmed",
+    "sourceCode": "ARS-7100",
+    "source": "https://next5badminton.com/product/victor-%E0%B9%84%E0%B8%A1%E0%B9%89%E0%B9%81%E0%B8%9A%E0%B8%94%E0%B8%A1%E0%B8%99%E0%B8%95%E0%B8%99%E0%B8%A3%E0%B8%99-auraspeed-7100-ars-7100-%E0%B9%81%E0%B8%96%E0%B8%A1-%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99-%E0%B8%81%E0%B8%A3%E0%B8%9B-%E0%B8%8B%E0%B8%AD%E0%B8%87",
+    "sourceType": "retailer",
+    "locator": "รายละเอียดสินค้า → ARS-7100 → string tension, 4U",
+    "checkedOn": "2026-12-01"
+   }
+  ]
+ },
+ "victor-auraspeed-pegasus-ci": {
+  "racketId": "victor-auraspeed-pegasus-ci",
+  "modelCode": "ARS-PGS",
+  "market": "MY",
+  "evidence": [
+   {
+    "field": "modelCode",
+    "market": "MY",
+    "value": "ARS-PGS",
+    "status": "confirmed",
+    "sourceCode": "ARS-PGS",
+    "source": "https://www.victorsports.my/product/victor-auraspeed-pegasus-badminton-racket-ars-pgs",
+    "sourceType": "distributor",
+    "locator": "Description → Model ARS-PGS; colour CI → model code",
+    "checkedOn": "2026-12-01"
+   },
+   {
+    "field": "weights",
+    "market": "MY",
+    "value": [
+     "3U",
+     "4U"
+    ],
+    "status": "confirmed",
+    "sourceCode": "ARS-PGS",
+    "source": "https://www.victorsports.my/product/victor-auraspeed-pegasus-badminton-racket-ars-pgs",
+    "sourceType": "distributor",
+    "locator": "Description → Model ARS-PGS; colour CI → weight/grip",
+    "checkedOn": "2026-12-01"
+   },
+   {
+    "field": "tension",
+    "market": "MY",
+    "weight": "3U",
+    "unit": "lbs",
+    "value": [
+     null,
+     29
+    ],
+    "status": "confirmed",
+    "sourceCode": "ARS-PGS",
+    "source": "https://www.victorsports.my/product/victor-auraspeed-pegasus-badminton-racket-ars-pgs",
+    "sourceType": "distributor",
+    "locator": "Description → Model ARS-PGS; colour CI → string tension, 3U",
+    "checkedOn": "2026-12-01"
+   },
+   {
+    "field": "tension",
+    "market": "MY",
+    "weight": "4U",
+    "unit": "lbs",
+    "value": [
+     null,
+     28
+    ],
+    "status": "confirmed",
+    "sourceCode": "ARS-PGS",
+    "source": "https://www.victorsports.my/product/victor-auraspeed-pegasus-badminton-racket-ars-pgs",
+    "sourceType": "distributor",
+    "locator": "Description → Model ARS-PGS; colour CI → string tension, 4U",
+    "checkedOn": "2026-12-01"
+   }
+  ]
+ },
+ "victor-auraspeed-panther-c": {
+  "racketId": "victor-auraspeed-panther-c",
+  "modelCode": "ARS-PANTHER C",
+  "market": "SG",
+  "evidence": [
+   {
+    "field": "modelCode",
+    "market": "SG",
+    "value": "ARS-PANTHER C",
+    "status": "confirmed",
+    "sourceCode": "ARS-PANTHER C",
+    "source": "https://victor-s.sitegiant.co/product/victor-auraspeed-panther-badminton-racket-ars-panther",
+    "sourceType": "distributor",
+    "locator": "Description → ARS-PANTHER / colour C → model code",
+    "checkedOn": "2026-12-01"
+   },
+   {
+    "field": "weights",
+    "market": "SG",
+    "value": [
+     "3U",
+     "4U"
+    ],
+    "status": "confirmed",
+    "sourceCode": "ARS-PANTHER C",
+    "source": "https://victor-s.sitegiant.co/product/victor-auraspeed-panther-badminton-racket-ars-panther",
+    "sourceType": "distributor",
+    "locator": "Description → ARS-PANTHER / colour C → weight/grip",
+    "checkedOn": "2026-12-01"
+   },
+   {
+    "field": "tension",
+    "market": "SG",
+    "weight": "3U",
+    "unit": "lbs",
+    "value": [
+     null,
+     29
+    ],
+    "status": "confirmed",
+    "sourceCode": "ARS-PANTHER C",
+    "source": "https://victor-s.sitegiant.co/product/victor-auraspeed-panther-badminton-racket-ars-panther",
+    "sourceType": "distributor",
+    "locator": "Description → ARS-PANTHER / colour C → string tension, 3U",
+    "checkedOn": "2026-12-01"
+   },
+   {
+    "field": "tension",
+    "market": "SG",
+    "weight": "4U",
+    "unit": "lbs",
+    "value": [
+     null,
+     28
+    ],
+    "status": "confirmed",
+    "sourceCode": "ARS-PANTHER C",
+    "source": "https://victor-s.sitegiant.co/product/victor-auraspeed-panther-badminton-racket-ars-panther",
+    "sourceType": "distributor",
+    "locator": "Description → ARS-PANTHER / colour C → string tension, 4U",
+    "checkedOn": "2026-12-01"
+   },
+   {
+    "field": "tension",
+    "market": "TW",
+    "weight": "3U",
+    "unit": "lbs",
+    "value": [
+     null,
+     29
+    ],
+    "status": "confirmed",
+    "sourceCode": "ARS-PANTHER C",
+    "source": "https://www.chianshiangsports.com.tw/zh-TW/products/victor-ars-panther-c",
+    "sourceType": "retailer",
+    "locator": "商品介紹 → 穿線磅數 → 3U",
+    "checkedOn": "2026-12-01"
+   },
+   {
+    "field": "tension",
+    "market": "TW",
+    "weight": "4U",
+    "unit": "lbs",
+    "value": [
+     null,
+     28
+    ],
+    "status": "confirmed",
+    "sourceCode": "ARS-PANTHER C",
+    "source": "https://www.chianshiangsports.com.tw/zh-TW/products/victor-ars-panther-c",
+    "sourceType": "retailer",
+    "locator": "商品介紹 → 穿線磅數 → 4U",
+    "checkedOn": "2026-12-01"
+   }
+  ]
+ },
+ "yonex-nanoflare-x5": {
+  "racketId": "yonex-nanoflare-x5",
+  "modelCode": "NF-X5GE",
+  "market": "US",
+  "evidence": [
+   {
+    "field": "modelCode",
+    "market": "US",
+    "value": "NF-X5GE",
+    "status": "confirmed",
+    "sourceCode": "NF-X5GE",
+    "source": "https://us.yonex.com/products/nanoflare-x5-strung",
+    "sourceType": "manufacturer",
+    "locator": "Specifications → NF-X5GE → model code",
+    "checkedOn": "2026-12-01"
+   },
+   {
+    "field": "weights",
+    "market": "US",
+    "value": [
+     "4U"
+    ],
+    "status": "confirmed",
+    "sourceCode": "NF-X5GE",
+    "source": "https://us.yonex.com/products/nanoflare-x5-strung",
+    "sourceType": "manufacturer",
+    "locator": "Specifications → NF-X5GE → weight/grip",
+    "checkedOn": "2026-12-01"
+   },
+   {
+    "field": "tension",
+    "market": "US",
+    "weight": "4U",
+    "unit": "lbs",
+    "value": [
+     20,
+     27
+    ],
+    "status": "confirmed",
+    "sourceCode": "NF-X5GE",
+    "source": "https://us.yonex.com/products/nanoflare-x5-strung",
+    "sourceType": "manufacturer",
+    "locator": "Specifications → NF-X5GE → string tension, 4U",
+    "checkedOn": "2026-12-01"
+   }
+  ]
  }
 }

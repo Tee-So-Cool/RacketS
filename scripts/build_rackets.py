@@ -852,6 +852,11 @@ for r in sorted(rackets.values(), key=lambda r: (r['brand'], r['name'])):
     if r['id'] in research:
         patch, _ = project(r, research[r['id']])
         r.update(patch)
+    # A field explicitly withheld after review stays blank even if a shop or series supplies a fallback.
+    for field in r.get('withholdFields', ()):
+        r[field] = ''
+        if field in r['est']:
+            r['est'].remove(field)
     final.append({k: r.get(k, '') for k in order})
     for field in ('aliases', 'modelCode', 'generation', 'researchEvidence', 'otherMarketTension'):
         if r.get(field):

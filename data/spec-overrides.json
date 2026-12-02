@@ -2137,7 +2137,11 @@
   "src": "https://in.lining.studio/products/bladex-880-shida",
   "weights": "4U",
   "priceForeign": 19990.0,
-  "currency": "INR"
+  "currency": "INR",
+  "aliases": [
+   "BladeX 880",
+   "AYPW051-4"
+  ]
  },
  "Li-Ning Tectonic 1S": {
   "balance": "head-heavy",
@@ -4721,5 +4725,119 @@
   "src": "https://www.badmintoncn.com/eqm.php?a=view&eid=10693&mag_hide_progress=1",
   "officialUrl": "https://shop.au.victorsport.com/products/auraspeed-100x-se-h",
   "note": "รหัสรุ่น ARS-100X SE รุ่นลายเซ็น Mohammad Ahsan ขนาดกริป G5 อ้างอิงรุ่น 4U"
+ },
+ "Li-Ning Axforce X-Shape": {
+  "new": true,
+  "brand": "Li-Ning",
+  "src": "https://m.facebook.com/UF.lining/posts/pfbid02pAH8TzubBDhQKxh4Lb9RVsqfYWe2bePqaNXCspZJEQy5BMcEYqsDVVVQybVwjktil",
+  "style": "attack",
+  "grips": "G5, G6",
+  "length": "675 mm",
+  "frame": "M50 + T1100 + ULTRA High-Elastic Carbon Fibre + polymer damping material",
+  "shaft": "M46 + T1200 + ULTRA High-Elastic Carbon Fibre + high-density damping material",
+  "tech": "X-Shape tapered shaft (6.6–6.2–6.6 mm) · ISO STRESS",
+  "aliases": [
+   "Axforce X Shape",
+   "Axforce XShape",
+   "雷霆 X-SHAPE"
+  ],
+  "withholdFields": ["balance"],
+  "note": "ประกาศเปิดตัว 1 ธ.ค. 2026 โดยตัวแทนไต้หวัน สเปกเพดานเอ็นเป็นของตลาดไต้หวัน",
+  "img": "https://cdn.hstatic.net/files/200000852613/file/lining-axforce-x-shape-9-683x1024_4a562658e7954ac392bf3934f70bfbe6_grande.jpg"
+ },
+ "Li-Ning BladeX 800 Speed": {
+  "src": "https://www.shopnings.com/pub/media/descriptions/2026ssbadmintongear.pdf#page=9",
+  "frame": "M46X + ULTRA High-Elastic Carbon Fibre",
+  "shaft": "ULTRA High-Elastic Carbon Fibre + high-density damping material",
+  "grips": "G5, G6",
+  "style": "speed",
+  "length": "675 mm",
+  "aliases": [
+   "AYPW003-3",
+   "AYPW003-4",
+   "AYPW003-5"
+  ],
+  "withholdFields": ["flex", "price", "priceSrc", "priceNote"],
+  "note": "แคตตาล็อกจีนระบุฟีลกลางใน 3U/4U และค่อนข้างนุ่มใน 5U ร้านสหราชอาณาจักรระบุก้านแข็งของรุ่น 3U"
+ },
+ "Li-Ning BladeX 800 Power": {
+  "src": "https://www.liningtw.com/products/aypw005",
+  "frame": "M46X + ULTRA High-Elastic Carbon Fibre",
+  "shaft": "ULTRA High-Elastic Carbon Fibre + high-density damping material",
+  "grips": "G5, G6",
+  "style": "speed",
+  "length": "675 mm",
+  "aliases": [
+   "AYPW005-3",
+   "AYPW005-4",
+   "AYPW005-5"
+  ],
+  "price": 6290,
+  "priceSrc": "https://www.badmintonplaza.com/product_info.php?products_id=4974",
+  "withholdFields": ["balance", "flex"],
+  "note": "รายงานประจำปี Li-Ning ระบุเปิดตัวในปี 2025 ร้านไทยลงสินค้า 24 มี.ค. 2026 ข้อมูลฟีลและบาลานซ์จากแต่ละแหล่งต่างกันตามเวต"
+ },
+ "Victor Auraspeed 7100": {
+  "new": true,
+  "withholdFields": ["balance"],
+  "src": "https://next5badminton.com/product/victor-%E0%B9%84%E0%B8%A1%E0%B9%89%E0%B9%81%E0%B8%9A%E0%B8%94%E0%B8%A1%E0%B8%99%E0%B8%95%E0%B8%99%E0%B8%A3%E0%B8%99-auraspeed-7100-ars-7100-%E0%B9%81%E0%B8%96%E0%B8%A1-%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99-%E0%B8%81%E0%B8%A3%E0%B8%9B-%E0%B8%8B%E0%B8%AD%E0%B8%87",
+  "shopUrl": "https://next5badminton.com/product/victor-%E0%B9%84%E0%B8%A1%E0%B9%89%E0%B9%81%E0%B8%9A%E0%B8%94%E0%B8%A1%E0%B8%99%E0%B8%95%E0%B8%99%E0%B8%A3%E0%B8%99-auraspeed-7100-ars-7100-%E0%B9%81%E0%B8%96%E0%B8%A1-%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99-%E0%B8%81%E0%B8%A3%E0%B8%9B-%E0%B8%8B%E0%B8%AD%E0%B8%87",
+  "price": 1890,
+  "priceSrc": "https://next5badminton.com/product/victor-%E0%B9%84%E0%B8%A1%E0%B9%89%E0%B9%81%E0%B8%9A%E0%B8%94%E0%B8%A1%E0%B8%99%E0%B8%95%E0%B8%99%E0%B8%A3%E0%B8%99-auraspeed-7100-ars-7100-%E0%B9%81%E0%B8%96%E0%B8%A1-%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99-%E0%B8%81%E0%B8%A3%E0%B8%9B-%E0%B8%8B%E0%B8%AD%E0%B8%87",
+  "style": "speed",
+  "flex": "medium",
+  "grips": "G5",
+  "frame": "High Resilience Graphite + Nano Resin",
+  "shaft": "High Resilience Graphite + Nano Resin + 7.0 Shaft",
+  "img": "https://next5badminton.com/uploads/products/c4dd4794581a44a1ae06d8747f29f962.webp"
+ },
+ "Victor Auraspeed Pegasus CI": {
+  "new": true,
+  "withholdFields": ["balance"],
+  "src": "https://www.victorsports.my/product/victor-auraspeed-pegasus-badminton-racket-ars-pgs",
+  "officialUrl": "https://ca.victorsport.com/product/auraspeedpegasusci",
+  "style": "speed",
+  "flex": "medium",
+  "grips": "G5, G6",
+  "frame": "High Resilience Graphite + Nano Fortify SR + Hard Cored Technology",
+  "shaft": "High Resilience Graphite + PYROFIL + 6.8 Shaft",
+  "aliases": [
+   "ARS-PGS CI"
+  ],
+  "img": "https://dkjulgymkya8y.cloudfront.net/images/f5191366-f4c3-4852-81a0-b8589c138b40.webp"
+ },
+ "Victor Auraspeed Panther C": {
+  "new": true,
+  "withholdFields": ["balance"],
+  "src": "https://victor-s.sitegiant.co/product/victor-auraspeed-panther-badminton-racket-ars-panther",
+  "officialUrl": "https://ca.victorsport.com/product/ars-pantherc",
+  "style": "speed",
+  "grips": "G5",
+  "frame": "High Resilience Modulus Graphite + Nano Aerogel + Hard Cored Technology",
+  "shaft": "High Resilience Modulus Graphite + PYROFIL + 6.8 Shaft",
+  "img": "https://dkjulgymkya8y.cloudfront.net/images/e70fa46e-848c-418b-9d8c-410c34899499.webp",
+  "flex": "medium",
+  "aliases": [
+   "ARS-PANTHER"
+  ]
+ },
+ "Yonex Nanoflare X5": {
+  "new": true,
+  "src": "https://us.yonex.com/products/nanoflare-x5-strung",
+  "officialUrl": "https://us.yonex.com/products/nanoflare-x5-strung",
+  "style": "speed",
+  "balance": "head-light",
+  "flex": "flexible",
+  "level": "beginner",
+  "levelTo": "intermediate",
+  "weight": 83,
+  "grips": "G5",
+  "pattern": "22 × 22",
+  "length": "10 mm longer",
+  "aliases": [
+   "Nanoflare X5 (Strung)",
+   "YY1269RB005"
+  ],
+  "img": "https://us.yonex.com/cdn/shop/files/nanoflarex5mistpurple.png?v=1790198175&width=360"
  }
 }

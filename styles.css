@@ -1,23 +1,17 @@
-/* Hallmark · shape: app screen · genre: modern-minimal · theme: Dusk (by request) · redesign: restyle
- * nav: kept (top bar, four hash routes) · signature: the compare sheet in smoked glass, each model a series drawn in its own line · states: empty, full (data is local, no loading or error paths) · dusk: fog/periwinkle-apricot/glass
- * axes: dark/grotesk-sans/cool · posture: committed · contrast: pass · v2.0.0 */
-/* Hallmark · pushed by request: darker paper, red/blue/amber series and style chips beyond the two Dusk signals, raised catalogue cards, axis top-10 panel */
-/* Hallmark · reworded "บุคลิกเอ็น Apacs Lethal 63" to the default string BG66 Ultimax (a data default, not a dropped heading) · catalogue pages 48 at a time, so fewer figures render per screen */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: P, a spec tool argues little; the sheet sits in glass on slate so it reads as the product, and racket photos sit in bone wells instead of fighting the dark */
-/* Hallmark · answered: 29 glass is the Dusk material (smoked glass with its lit edge, never glass on glass) · no hero photograph, app scope has no hero · F7 inputs share one recipe because they are one role · Thai: IBM Plex Sans Thai follows Wix Madefor in both stacks (Wix has no Thai) */
+/* Shared styles for the RacketS catalogue and comparison tools. */
 @import url("./tokens.css");
 @import url("./base.css");
 
 :root {
-  /* series for up to three compared models: periwinkle, apricot, a neutral; also told apart by line style */
+  /* Each comparison series has a colour and a line style. */
   --s1: var(--color-accent);
-  --s2: var(--color-accent-2);
-  --s3: var(--color-ink-2);
+  --s2: oklch(77% 0.10 214);
+  --s3: oklch(89% 0.065 87);
   --color-good: var(--color-accent);
   --color-warn: var(--color-accent-2);
   --color-bad: var(--color-accent-2);
-  --line-soft: color-mix(in oklab, var(--color-light) 7%, transparent);
-  --fill-soft: color-mix(in oklab, var(--color-light) 4%, transparent);
+  --line-soft: color-mix(in oklab, var(--color-light) 11%, transparent);
+  --fill-soft: color-mix(in oklab, var(--color-light) 5%, transparent);
   --field-edge: oklch(52% 0.02 55);
   --control-h: 40px;
   --control-h-sm: 32px;
@@ -29,7 +23,7 @@ h2 { font-size: var(--text-xl); }
 h3 { font-size: var(--text-md); font-family: var(--font-body); font-weight: 500; letter-spacing: 0; }
 .muted { color: var(--color-muted); }
 .small { font-size: var(--text-sm); }
-.num, .fig { font-variant-numeric: tabular-nums; }
+.num, .fig, .bar b, .rank .pos, .hot-row .pos { font-variant-numeric: tabular-nums; }
 
 /* ---------- navigation ---------- */
 .top {
@@ -81,7 +75,7 @@ h3 { font-size: var(--text-md); font-family: var(--font-body); font-weight: 500;
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs);
-  min-height: var(--control-h); padding: var(--space-xs) var(--space-lg); border: 0; border-radius: var(--radius-pill);
+  min-height: var(--control-h); padding: var(--space-xs) var(--space-lg); border: 0; border-radius: var(--radius-inner);
   background: var(--fill-soft); color: var(--color-ink); font-weight: 500; cursor: pointer; white-space: nowrap;
   box-shadow: inset 0 0 0 1px var(--line-soft);
   transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
@@ -92,7 +86,7 @@ h3 { font-size: var(--text-md); font-family: var(--font-body); font-weight: 500;
 .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; transform: none; }
 .btn[aria-busy="true"] { cursor: progress; opacity: 0.7; }
 .btn.primary { background: var(--color-accent); color: var(--color-accent-ink); box-shadow: inset 0 1px 0 color-mix(in oklab, var(--color-light) 35%, transparent); }
-.btn.primary:hover { background: var(--color-accent-hi); box-shadow: inset 0 1px 0 color-mix(in oklab, var(--color-light) 35%, transparent), 0 0 0 4px color-mix(in oklab, var(--color-accent) 22%, transparent); }
+.btn.primary:hover { background: var(--color-accent-hi); }
 .btn.ghost { background: transparent; box-shadow: none; }
 .btn.ghost:hover { background: var(--fill-soft); }
 .btn.danger { color: var(--color-accent-2); }
@@ -131,9 +125,8 @@ h3 { font-size: var(--text-md); font-family: var(--font-body); font-weight: 500;
 /* ---------- the compare sheet: smoked glass ---------- */
 .panel {
   margin: var(--space-lg) 0; padding: var(--space-lg);
-  background: var(--glass); border-radius: var(--radius-card);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.35); backdrop-filter: blur(var(--glass-blur)) saturate(1.35);
-  box-shadow: var(--glass-hi), var(--shadow-card);
+  background: var(--color-paper-2); border-radius: var(--radius-card);
+  border: var(--rule-hair) solid var(--line-soft);
 }
 @media (max-width: 40rem) { .panel { padding: var(--space-md); } }
 .heads { display: grid; gap: var(--gap-columns); }
@@ -236,8 +229,8 @@ table.spec a:hover { text-decoration-color: var(--color-accent-hi); }
   .list tr:hover td { background: transparent; }
 }
 
-/* figures: the display face at a quiet weight, tabular */
-.fig { font-family: var(--font-display); font-weight: var(--display-weight); }
+/* Tabular figures align across cards, charts and tables. */
+.fig { font-family: var(--font-body); font-weight: var(--display-weight); }
 .item .price .fig { font-size: var(--text-lg); }
 
 /* the catalogue pages 48 at a time */
@@ -256,19 +249,12 @@ table.spec a:hover { text-decoration-color: var(--color-accent-hi); }
 }
 
 /* =====================================================================
-   Pushed Dusk: darker base, hotter series, raised cards, axis rankings
+   Product cards, series colours and axis rankings
    ===================================================================== */
 :root {
-  --color-paper: oklch(16% 0.012 50); --color-paper-2: oklch(20% 0.014 50); --color-paper-3: oklch(24.5% 0.016 50);
-  --display-weight: 600;
-  /* the three compared models: the page's orange, a teal that sits opposite it, and a sand; each also has its own line style */
-  --s1: var(--color-accent);
-  --s2: oklch(76% 0.11 205);
-  --s3: oklch(87% 0.06 85);
   --style-attack: oklch(70% 0.19 25); --style-speed: oklch(74% 0.14 252); --style-control: oklch(78% 0.14 160); --style-allround: oklch(84% 0.13 85);
   --medal-1: oklch(84% 0.15 88); --medal-2: oklch(82% 0.02 60); --medal-3: oklch(72% 0.09 55);
   --radar-well: color-mix(in oklab, var(--color-light) 3%, transparent);
-  --glow: 0 0 0 4px color-mix(in oklab, var(--color-accent) 22%, transparent), 0 12px 32px -12px color-mix(in oklab, var(--color-accent) 45%, transparent);
 }
 h1 { font-size: clamp(2rem, 1.4rem + 2vw, 2.75rem); }
 h1, h2, .head .nm, .verdict, .tension, .logo { font-weight: var(--display-weight); }
@@ -281,7 +267,7 @@ h1, h2, .head .nm, .verdict, .tension, .logo { font-weight: var(--display-weight
 }
 .item:hover { background: var(--color-paper-3); border-color: color-mix(in oklab, var(--color-accent) 40%, transparent); transform: translateY(-2px); }
 .item:active { transform: translateY(0); }
-.item.sel { background: var(--color-paper-3); border-color: var(--color-accent); box-shadow: var(--glow); }
+.item.sel { background: var(--color-paper-3); border-color: var(--color-accent); box-shadow: inset 0 0 0 1px var(--color-accent); }
 .item .nm { font-size: var(--text-md); }
 .item .price .fig { color: var(--color-ink); font-size: var(--text-xl); }
 .alts .item, .alts .item:hover { transform: none; border-radius: 0; border-width: 0 0 var(--rule-hair); background: transparent; }
@@ -301,7 +287,7 @@ h1, h2, .head .nm, .verdict, .tension, .logo { font-weight: var(--display-weight
 .radar text.ax:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; fill: var(--color-accent-hi); }
 
 /* compare figures read big */
-.bar b { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--text-md); color: var(--color-ink); }
+.bar b { font-family: var(--font-body); font-weight: var(--display-weight); font-size: var(--text-md); color: var(--color-ink); }
 .bar .track { height: 8px; }
 .tension { font-size: clamp(2.75rem, 2rem + 2vw, 3.5rem); color: var(--color-accent-hi); }
 
@@ -385,8 +371,6 @@ h1, h2, .head .nm, .verdict, .tension, .logo { font-weight: var(--display-weight
 }
 .pick .pn { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-/* smaller type by request: every rem size scales from a 15px root, spacing (px) stays */
-html { font-size: 93.75%; }
 body { font-size: var(--text-md); }
 
 /* match score parts and tension steps */
@@ -540,10 +524,11 @@ body { font-size: var(--text-md); }
   background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
   transition: background-color var(--dur-micro) var(--ease-out);
 }
+.hot-list li + li { border-top: var(--rule-hair) solid var(--line-soft); }
 .hot-row:hover { background: var(--color-paper-3); }
 .hot-row:active { background: var(--fill-soft); }
 .hot-row:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
-.hot-img { width: 48px; height: 48px; object-fit: contain; padding: 3px; border-radius: var(--radius-inner); background: var(--color-card); }
+.hot-img { width: 48px; height: 48px; object-fit: contain; padding: 3px; border-radius: var(--radius-inner); background: var(--color-well); mix-blend-mode: normal; }
 .hot-ph { display: block; background: var(--color-paper-3); }
 .hot-txt { display: flex; flex-direction: column; min-width: 0; }
 .hot-txt .nm { font-weight: 500; overflow-wrap: break-word; }

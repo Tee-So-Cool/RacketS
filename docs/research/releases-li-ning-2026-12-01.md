@@ -1,0 +1,12 @@
+# ตรวจไม้ Li-Ning วันที่ 1 ธันวาคม 2026
+
+| รุ่น | ผลตรวจและข้อมูลที่ลงแคตตาล็อก |
+| --- | --- |
+| Axforce X-Shape `AYPX001` | เพิ่มรุ่นใหม่ ตัวแทนไต้หวันระบุเปิดตัวสากล 1 ธ.ค. 2026 และเพดานไต้หวัน 3U ≤ 31 lbs / 4U ≤ 30 lbs ร้านเวียดนามและเบลเยียมยืนยันรหัสรุ่นและรหัสย่อย `AYPX001-46` ตามลำดับ ยังไม่มีหน้าสินค้าไทยที่ยืนยันได้ [ประกาศตัวแทนไต้หวัน](https://m.facebook.com/UF.lining/posts/pfbid02pAH8TzubBDhQKxh4Lb9RVsqfYWe2bePqaNXCspZJEQy5BMcEYqsDVVVQybVwjktil) · [สำเนาสเปกประกาศ 25 พ.ย.](https://www.localgymsandfitness.com/TW/Taipei/189325547925591/%E7%AB%8B%E5%93%B2%E9%AB%94%E8%82%B2%E7%94%A8%E5%93%81%E5%BA%97) · [Thế Sport](https://www.votcaulongchinhhang.vn/lining-axforce-x-shape-aypx001) · [Badmintonplanet](https://www.badmintonplanet.eu/li-ning-axforce-x-shape-4u-g6) |
+| BladeX 800 Speed `AYPW003` | มีรายการอยู่แล้ว เติมรหัสและเพดานตลาดจีน 3U ≤ 31 lbs / 4U ≤ 30 lbs / 5U ≤ 29 lbs แคตตาล็อกจีนแจกแจงฟีลตีรายเวต ต่างจากคำอธิบายก้านของรุ่น 3U ในหน้าร้านสหราชอาณาจักร [แคตตาล็อก Li-Ning หน้า PDF 9](https://www.shopnings.com/pub/media/descriptions/2026ssbadmintongear.pdf#page=9) · [Li-Ning UK](https://li-ningsports.co.uk/collections/bladex-rackets/products/li-ning-bladex-800-speed-badminton-racket) |
+| BladeX 800 Power `AYPW005` | มีรายการอยู่แล้ว เติมรหัสและเพดานตลาดไต้หวัน 3U ≤ 31 lbs / 4U ≤ 30 lbs / 5U ≤ 29 lbs ร้านไทยแสดงราคา 6,290 บาท ณ วันที่ตรวจและระบุเพดาน 30 lbs โดยไม่ได้แยกเวต จึงเก็บเพดานรายเวตจากไต้หวันพร้อมป้ายตลาด [Li-Ning Taiwan](https://www.liningtw.com/products/aypw005) · [Badminton Plaza](https://www.badmintonplaza.com/product_info.php?products_id=4974) |
+| BladeX 880 Shida `AYPW051` | มีรายการอยู่แล้ว เติมรหัส ปี 2026 และเพดาน 4U ≤ 30 lbs ตามรหัสตลาดอินเดีย `AYPW051-4` [Li-Ning India](https://in.lining.studio/products/bladex-880-shida) · [รายงานครึ่งปี 2026 หน้า 22](https://doc.irasia.com/listco/hk/lining/interim/ir344214-ew_02331ir_20082026.pdf#page=24) |
+
+Li-Ning จัด BladeX 800 Speed และ 800 Power ไว้ในกลุ่มรุ่นที่เปิดตัวในรายงานผลประกอบการปี 2025 ส่วน Badminton Plaza ลงรายการ 800 Power ในไทยเมื่อ 24 มีนาคม 2026 [รายงานประจำปี 2025 หน้า 29](https://www.hkexnews.hk/listedco/listconews/sehk/2026/0422/2026042200804.pdf#page=31) · [วันที่เพิ่มรายการร้านไทย](https://www.badmintonplaza.com/product_info.php?products_id=4974)
+
+พบชื่อ Axforce 100 Max และ Axforce 100 II Max เป็นสองแถวในแคตตาล็อก Li-Ning Malaysia ใช้ชื่อ Axforce 100 Max กับรหัสฐาน `AYPW047` จึงต้องยืนยันรหัสของแต่ละแถวก่อนรวมและรักษาลิงก์เดิม [Li-Ning Malaysia](https://www.lining.my/v2/Search?order=PriceHighToLow&q=racquet&shopId=200057)
