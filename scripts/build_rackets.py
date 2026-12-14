@@ -118,18 +118,23 @@ def ylevel(n):
     return 'beginner'
 
 added, updated = [], 0
+YONEX_GRAMS = re.compile(r'\b([2-8][UF])\s*\((?:avg\.?\s*)?(\d{2}(?:\.\d+)?)\s*g\)', re.I)
 for y in yx:
     nm = title(y['name'].replace('Z-STRIKE', 'Z-STRIKE'))
     k = key('Yonex ' + y['name'])
     series = y['name'].split()[0].upper()
-    ws, g = weights(y.get('Weight / Grip', ''))
+    weight_grip = y.get('Weight / Grip', '')
+    ws, g = weights(weight_grip)
     fl = {'hi-flex': 'flexible', 'medium': 'medium', 'stiff': 'stiff', 'extra stiff': 'extra-stiff'}.get(y.get('Flex', '').lower(), '')
     off = {
-        'flex': fl, 'weights': ws, 'weight': g, 'grips': grips(y.get('Weight / Grip', '')),
+        'flex': fl, 'weights': ws, 'weight': g, 'grips': grips(weight_grip),
         'tension': tension(y.get('Stringing Advice', '')), 'frame': y.get('Frame', ''), 'shaft': y.get('Shaft', ''),
         'joint': y.get('Joint', ''), 'length': y.get('Length', ''), 'madeIn': y.get('Made In', ''),
         'officialUrl': y['url'], 'recString': y.get('Recommended String', ''),
     }
+    grams = {weight.upper(): float(value) for weight, value in YONEX_GRAMS.findall(weight_grip)}
+    if len(grams) > 1:
+        off['weightByClass'] = {weight: int(value) if value.is_integer() else value for weight, value in sorted(grams.items())}
     item_code = y.get('Item Code', '').strip()
     if re.fullmatch(r'[A-Z0-9]+(?:[-/ ][A-Z0-9]+)*', item_code):
         off['modelCode'] = item_code
@@ -788,13 +793,17 @@ for r in rackets.values():
     caps = set()
     low = (r.get('tension') or [None, None])[0]
     tension_label = 'ผู้ผลิตระบุ: '
+    verified_page = ''
     if r['brand'] == 'Yonex' and r.get('officialUrl') in yonex_advice:
         for weight, minimum, maximum in YONEX_RANGE.findall(yonex_advice.get(r.get('officialUrl'), '')):
             by_weight[weight.upper()] = [int(minimum), int(maximum)]
         if len(by_weight) < 2:
+            if list(by_weight.values()) == [r.get('tension')] and not r.get('tensionSrc'):
+                r['tensionSrc'] = r['officialUrl']
             continue
         low = max(v[0] for v in by_weight.values())
         caps = {v[1] for v in by_weight.values()}
+        verified_page = r['officialUrl']
     elif r.get('tensionSrc') and r.get('tensionByWeight'):
         # A spec override may contain a table verified against the exact product code,
         # including when the cached manufacturer page has only unlabelled numbers.
@@ -819,6 +828,8 @@ for r in rackets.values():
     if 'tension' in r.get('_hand', ()) and r.get('tension') and r['tension'][1] < cap:
         cap = r['tension'][1]
         by_weight = {w: [lo if lo and lo <= cap else None, cap] for w, (lo, _) in by_weight.items()}
+    elif verified_page and not r.get('tensionSrc'):
+        r['tensionSrc'] = verified_page
     r['tension'] = [low if low and low <= cap else None, cap]
     r['tensionByWeight'] = dict(sorted(by_weight.items()))
     labels = [f'{w}: {lo}–{hi}' if lo else f'{w} ≤ {hi}' for w, (lo, hi) in r['tensionByWeight'].items()]
@@ -865,6 +876,8 @@ for r in sorted(rackets.values(), key=lambda r: (r['brand'], r['name'])):
         final[-1]['tensionByWeight'] = r['tensionByWeight']
     if r.get('tensionSrc'):
         final[-1]['tensionSrc'] = r['tensionSrc']
+    if r.get('weightByClass') and not {'weight', 'weights'}.intersection(r.get('_hand', ())):
+        final[-1]['weightByClass'] = r['weightByClass']
 if research.keys() - seen:
     raise ValueError('Unknown racket IDs in research evidence: ' + ', '.join(sorted(research.keys() - seen)))
 

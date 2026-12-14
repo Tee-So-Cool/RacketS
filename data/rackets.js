@@ -44039,7 +44039,8 @@ window.RACKETS = [
   "priceSrc": "",
   "note": "ร้านส่วนใหญ่ (5 แห่ง) ระบุสมดุล ส่วน Badminton Bay วัดได้ 303 mm และเรียกหัวหนัก ตัวเลข mm เป็นค่าวัดของร้านเดียว (ตรวจ 11 พ.ย. 2026)",
   "est": [],
-  "modelCode": "ARC11-PL"
+  "modelCode": "ARC11-PL",
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/arc11-pl"
  },
  {
   "id": "yonex-arcsaber-11-pro",
@@ -44135,6 +44136,11 @@ window.RACKETS = [
     19,
     27
    ]
+  },
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/arc11-p",
+  "weightByClass": {
+   "3U": 88,
+   "4U": 83
   }
  },
  {
@@ -44219,6 +44225,11 @@ window.RACKETS = [
     19,
     27
    ]
+  },
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/arc11-t",
+  "weightByClass": {
+   "3U": 88,
+   "4U": 83
   }
  },
  {
@@ -44281,7 +44292,8 @@ window.RACKETS = [
    "level",
    "price"
   ],
-  "modelCode": "ARC2A"
+  "modelCode": "ARC2A",
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/arcsaber-2-ability"
  },
  {
   "id": "yonex-arcsaber-2-clear",
@@ -44345,7 +44357,8 @@ window.RACKETS = [
   "est": [
    "year"
   ],
-  "modelCode": "ARC2C"
+  "modelCode": "ARC2C",
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/arcsaber-2-clear"
  },
  {
   "id": "yonex-arcsaber-2-feel",
@@ -44408,7 +44421,8 @@ window.RACKETS = [
    "weight",
    "price"
   ],
-  "modelCode": "ARC2F"
+  "modelCode": "ARC2F",
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/arcsaber-2-feel"
  },
  {
   "id": "yonex-arcsaber-3",
@@ -44544,7 +44558,8 @@ window.RACKETS = [
   "priceSrc": "",
   "note": "",
   "est": [],
-  "modelCode": "ARC7-PL"
+  "modelCode": "ARC7-PL",
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/arc7-pl"
  },
  {
   "id": "yonex-arcsaber7-play-2026",
@@ -44701,7 +44716,8 @@ window.RACKETS = [
   "priceSrc": "",
   "note": "",
   "est": [],
-  "modelCode": "ARC7-P"
+  "modelCode": "ARC7-P",
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/arc7-p"
  },
  {
   "id": "yonex-arcsaber-7-tour",
@@ -44779,7 +44795,8 @@ window.RACKETS = [
   "priceSrc": "",
   "note": "",
   "est": [],
-  "modelCode": "ARC7-T"
+  "modelCode": "ARC7-T",
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/arc7-t"
  },
  {
   "id": "yonex-arcsaber7-tour-2026",
@@ -44977,7 +44994,8 @@ window.RACKETS = [
   "est": [
    "style"
   ],
-  "modelCode": "AX01A"
+  "modelCode": "AX01A",
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/astrox-01-ability"
  },
  {
   "id": "yonex-astrox-01-clear",
@@ -45045,7 +45063,8 @@ window.RACKETS = [
   "est": [
    "style"
   ],
-  "modelCode": "AX01C"
+  "modelCode": "AX01C",
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/astrox-01-clear"
  },
  {
   "id": "yonex-astrox-01-feel",
@@ -45113,7 +45132,8 @@ window.RACKETS = [
   "est": [
    "year"
   ],
-  "modelCode": "AX01F"
+  "modelCode": "AX01F",
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/astrox-01-feel"
  },
  {
   "id": "yonex-astrox-02-ability",
@@ -45169,7 +45189,8 @@ window.RACKETS = [
   "est": [
    "style"
   ],
-  "modelCode": "AX02A"
+  "modelCode": "AX02A",
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/ax02a"
  },
  {
   "id": "yonex-astrox-02-clear",
@@ -45225,7 +45246,8 @@ window.RACKETS = [
   "est": [
    "style"
   ],
-  "modelCode": "AX02C"
+  "modelCode": "AX02C",
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/ax02c"
  },
  {
   "id": "yonex-astrox-02-feel",
@@ -45282,7 +45304,8 @@ window.RACKETS = [
    "style",
    "price"
   ],
-  "modelCode": "AX02F"
+  "modelCode": "AX02F",
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/ax02f"
  },
  {
   "id": "yonex-astrox-1-dg",
@@ -45340,7 +45363,8 @@ window.RACKETS = [
    "balance",
    "price"
   ],
-  "modelCode": "AX1DG"
+  "modelCode": "AX1DG",
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/astrox-1-dg"
  },
  {
   "id": "yonex-astrox-10",
@@ -45494,6 +45518,11 @@ window.RACKETS = [
     20,
     28
    ]
+  },
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/ax100g",
+  "weightByClass": {
+   "3U": 88,
+   "4U": 83
   }
  },
  {
@@ -45590,6 +45619,11 @@ window.RACKETS = [
     20,
     28
    ]
+  },
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/ax100t",
+  "weightByClass": {
+   "3U": 88,
+   "4U": 83
   }
  },
  {
@@ -45723,7 +45757,11 @@ window.RACKETS = [
     28
    ]
   },
-  "tensionSrc": "https://www.yonex.com/badminton/racquets/astrox-100va-game-sports-gear-yonex"
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/astrox-100va-game-sports-gear-yonex",
+  "weightByClass": {
+   "3U": 88,
+   "4U": 83
+  }
  },
  {
   "id": "yonex-astrox-100va-tour",
@@ -45856,7 +45894,11 @@ window.RACKETS = [
     28
    ]
   },
-  "tensionSrc": "https://www.yonex.com/badminton/racquets/astrox-100va-tour"
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/astrox-100va-tour",
+  "weightByClass": {
+   "3U": 88,
+   "4U": 83
+  }
  },
  {
   "id": "yonex-astrox-100va-zz",
@@ -45996,7 +46038,11 @@ window.RACKETS = [
     28
    ]
   },
-  "tensionSrc": "https://www.yonex.com/badminton/racquets/astrox-100va-zz"
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/astrox-100va-zz",
+  "weightByClass": {
+   "3U": 88,
+   "4U": 83
+  }
  },
  {
   "id": "yonex-astrox-100zz",
@@ -46092,6 +46138,11 @@ window.RACKETS = [
     20,
     28
    ]
+  },
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/ax100zz",
+  "weightByClass": {
+   "3U": 88,
+   "4U": 83
   }
  },
  {
@@ -46219,7 +46270,8 @@ window.RACKETS = [
    "style",
    "level"
   ],
-  "modelCode": "AX22RX"
+  "modelCode": "AX22RX",
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/astrox-22-rx"
  },
  {
   "id": "yonex-astrox-22f",
@@ -46341,7 +46393,8 @@ window.RACKETS = [
    "balance",
    "price"
   ],
-  "modelCode": "AX3DG HF"
+  "modelCode": "AX3DG HF",
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/ax3dg-hf"
  },
  {
   "id": "yonex-astrox-3-dg-st",
@@ -46399,7 +46452,8 @@ window.RACKETS = [
    "level",
    "price"
   ],
-  "modelCode": "AX3DG ST"
+  "modelCode": "AX3DG ST",
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/ax3dg-st"
  },
  {
   "id": "yonex-astrox-33",
@@ -46551,7 +46605,8 @@ window.RACKETS = [
    "level",
    "price"
   ],
-  "modelCode": "AX7DG"
+  "modelCode": "AX7DG",
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/astrox-7-dg"
  },
  {
   "id": "yonex-astrox-70",
@@ -46705,7 +46760,8 @@ window.RACKETS = [
   "priceSrc": "",
   "note": "",
   "est": [],
-  "modelCode": "AX77-PL"
+  "modelCode": "AX77-PL",
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/astrox-77-play"
  },
  {
   "id": "yonex-astrox-77-pro",
@@ -46805,6 +46861,11 @@ window.RACKETS = [
     19,
     27
    ]
+  },
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/astrox-77-pro",
+  "weightByClass": {
+   "3U": 88,
+   "4U": 83
   }
  },
  {
@@ -46897,6 +46958,11 @@ window.RACKETS = [
     20,
     28
    ]
+  },
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/astrox-77-tour",
+  "weightByClass": {
+   "3U": 88,
+   "4U": 83
   }
  },
  {
@@ -46986,7 +47052,8 @@ window.RACKETS = [
    "style"
   ],
   "modelCode": "3AX88-PL",
-  "generation": 3
+  "generation": 3,
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/3ax88-pl"
  },
  {
   "id": "yonex-astrox-88d-game",
@@ -47069,7 +47136,8 @@ window.RACKETS = [
   "note": "",
   "est": [],
   "modelCode": "3AX88D-G",
-  "generation": 3
+  "generation": 3,
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/3ax88d-g"
  },
  {
   "id": "yonex-astrox-88d-pro",
@@ -47166,6 +47234,11 @@ window.RACKETS = [
     20,
     28
    ]
+  },
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/3ax88d-p",
+  "weightByClass": {
+   "3U": 88,
+   "4U": 83
   }
  },
  {
@@ -47255,6 +47328,11 @@ window.RACKETS = [
     20,
     28
    ]
+  },
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/3ax88d-t",
+  "weightByClass": {
+   "3U": 88,
+   "4U": 83
   }
  },
  {
@@ -47342,7 +47420,8 @@ window.RACKETS = [
   "note": "",
   "est": [],
   "modelCode": "3AX88S-G",
-  "generation": 3
+  "generation": 3,
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/3ax88s-g"
  },
  {
   "id": "yonex-astrox-88s-pro",
@@ -47443,6 +47522,11 @@ window.RACKETS = [
     20,
     28
    ]
+  },
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/3ax88s-p",
+  "weightByClass": {
+   "3U": 88,
+   "4U": 83
   }
  },
  {
@@ -47536,6 +47620,11 @@ window.RACKETS = [
     20,
     28
    ]
+  },
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/3ax88s-t",
+  "weightByClass": {
+   "3U": 88,
+   "4U": 83
   }
  },
  {
@@ -48361,7 +48450,8 @@ window.RACKETS = [
   "est": [
    "year",
    "level"
-  ]
+  ],
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/axe13"
  },
  {
   "id": "yonex-astrox-lite-27i",
@@ -48685,7 +48775,8 @@ window.RACKETS = [
   "priceSrc": "",
   "note": "",
   "est": [],
-  "modelCode": "AXNT"
+  "modelCode": "AXNT",
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/axnt"
  },
  {
   "id": "yonex-b-4000",
@@ -48876,7 +48967,8 @@ window.RACKETS = [
     20,
     28
    ]
-  }
+  },
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/duo-zs"
  },
  {
   "id": "yonex-gr-303i",
@@ -49046,7 +49138,8 @@ window.RACKETS = [
   "est": [
    "style"
   ],
-  "modelCode": "ISOL3"
+  "modelCode": "ISOL3",
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/isol3"
  },
  {
   "id": "yonex-isometric-tr0",
@@ -49349,7 +49442,8 @@ window.RACKETS = [
    "style",
    "price"
   ],
-  "modelCode": "MP2JR"
+  "modelCode": "MP2JR",
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/muscle-power-2-junior-mp2jr"
  },
  {
   "id": "yonex-muscle-power-5-lt",
@@ -49404,7 +49498,8 @@ window.RACKETS = [
    "style",
    "price"
   ],
-  "modelCode": "MP5LT"
+  "modelCode": "MP5LT",
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/mp5lt"
  },
  {
   "id": "yonex-muscle-power-8-lt",
@@ -49454,7 +49549,8 @@ window.RACKETS = [
   "priceSrc": "",
   "note": "",
   "est": [],
-  "modelCode": "MP8LT"
+  "modelCode": "MP8LT",
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/mp8lt"
  },
  {
   "id": "yonex-nanoflare-001-ability",
@@ -49527,7 +49623,8 @@ window.RACKETS = [
    "style",
    "level"
   ],
-  "modelCode": "NF-001A"
+  "modelCode": "NF-001A",
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/nanoflare-001-ability"
  },
  {
   "id": "yonex-nanoflare-001-clear",
@@ -49607,7 +49704,8 @@ window.RACKETS = [
   "est": [
    "style"
   ],
-  "modelCode": "NF-001C"
+  "modelCode": "NF-001C",
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/nanoflare-001-clear"
  },
  {
   "id": "yonex-nanoflare-001-feel",
@@ -49679,7 +49777,8 @@ window.RACKETS = [
   "est": [
    "year"
   ],
-  "modelCode": "NF-001F"
+  "modelCode": "NF-001F",
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/nanoflare-001-feel"
  },
  {
   "id": "yonex-nanoflare-002-ability",
@@ -49740,7 +49839,8 @@ window.RACKETS = [
    "style",
    "balance"
   ],
-  "modelCode": "NF-002A"
+  "modelCode": "NF-002A",
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/nf-002a"
  },
  {
   "id": "yonex-nanoflare-002-clear",
@@ -49805,7 +49905,8 @@ window.RACKETS = [
    "style",
    "balance"
   ],
-  "modelCode": "NF-002C"
+  "modelCode": "NF-002C",
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/nf-002c"
  },
  {
   "id": "yonex-nanoflare-002-feel",
@@ -49870,7 +49971,8 @@ window.RACKETS = [
    "style",
    "balance"
   ],
-  "modelCode": "NF-002F"
+  "modelCode": "NF-002F",
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/nf-002f"
  },
  {
   "id": "yonex-nanoflare-1000-game",
@@ -49956,7 +50058,8 @@ window.RACKETS = [
   "priceSrc": "",
   "note": "ร้านส่วนใหญ่ (7 จาก 8) ระบุหัวเบาตามที่ Yonex เรียก ส่วน Badminton Bay วัดได้ 300 mm และเรียกหัวหนัก ตัวเลข mm เป็นค่าวัดของร้านเดียว (ตรวจ 11 พ.ย. 2026)",
   "est": [],
-  "modelCode": "NF-1000G"
+  "modelCode": "NF-1000G",
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/nf-1000g"
  },
  {
   "id": "yonex-nanoflare-1000-play",
@@ -50046,7 +50149,8 @@ window.RACKETS = [
   "priceSrc": "",
   "note": "",
   "est": [],
-  "modelCode": "NF-1000P"
+  "modelCode": "NF-1000P",
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/nf-1000p"
  },
  {
   "id": "yonex-nanoflare-1000-tour",
@@ -50142,6 +50246,11 @@ window.RACKETS = [
     20,
     28
    ]
+  },
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/nf-1000t",
+  "weightByClass": {
+   "3U": 88,
+   "4U": 83
   }
  },
  {
@@ -50234,6 +50343,11 @@ window.RACKETS = [
     20,
     28
    ]
+  },
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/nf-1000z",
+  "weightByClass": {
+   "3U": 88,
+   "4U": 83
   }
  },
  {
@@ -50502,7 +50616,8 @@ window.RACKETS = [
    "style",
    "price"
   ],
-  "modelCode": "NF-555"
+  "modelCode": "NF-555",
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/nanoflare-555"
  },
  {
   "id": "yonex-nanoflare-70",
@@ -50709,7 +50824,8 @@ window.RACKETS = [
   "note": "",
   "est": [],
   "modelCode": "2NF-700G",
-  "generation": 2
+  "generation": 2,
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/2nf-700g"
  },
  {
   "id": "yonex-nanoflare-700-play",
@@ -50796,7 +50912,8 @@ window.RACKETS = [
   "note": "",
   "est": [],
   "modelCode": "2NF-700PL",
-  "generation": 2
+  "generation": 2,
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/2nf700pl"
  },
  {
   "id": "yonex-nanoflare-700-pro",
@@ -50893,7 +51010,8 @@ window.RACKETS = [
     19,
     27
    ]
-  }
+  },
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/nanoflare-700-pro"
  },
  {
   "id": "yonex-nanoflare-700-tour",
@@ -50990,7 +51108,8 @@ window.RACKETS = [
     19,
     27
    ]
-  }
+  },
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/2nf-700t"
  },
  {
   "id": "yonex-nanoflare-800",
@@ -51324,6 +51443,11 @@ window.RACKETS = [
     20,
     28
    ]
+  },
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/nf-800pr",
+  "weightByClass": {
+   "3U": 88,
+   "4U": 83
   }
  },
  {
@@ -51404,6 +51528,11 @@ window.RACKETS = [
     20,
     28
    ]
+  },
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/nf-800t",
+  "weightByClass": {
+   "3U": 88,
+   "4U": 83
   }
  },
  {
@@ -51465,7 +51594,8 @@ window.RACKETS = [
    "year",
    "level"
   ],
-  "modelCode": "NF-E13"
+  "modelCode": "NF-E13",
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/nf-e13"
  },
  {
   "id": "yonex-nanoflare-junior",
@@ -51531,7 +51661,8 @@ window.RACKETS = [
    "level",
    "price"
   ],
-  "modelCode": "NF-JR"
+  "modelCode": "NF-JR",
+  "tensionSrc": "https://www.yonex.com/badminton/racquets/nf-jr"
  },
  {
   "id": "yonex-nanoflare-nextage",
