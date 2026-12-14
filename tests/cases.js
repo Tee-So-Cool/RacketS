@@ -60,6 +60,22 @@ const cases = [
     const tension = variant => sc('Yonex Astrox 77 Pro', 'VS BG65', 'pro', 'control', { variant }).limits.cap;
     return tension('') === 27 && tension('4U') === 27 && tension('3U') === 28;
   }],
+  ['ค้นหาไม้ด้วยเวตที่ต่อท้ายชื่อไทย ชื่ออังกฤษ และรหัสสินค้า', () => {
+    const r = R('Yonex Astrox 77 Pro');
+    const ids = term => RS_TEST.searchList(RACKETS, term).map(item => item.id);
+    return ['Astrox 77 Pro (4 U)', 'แอสทร็อกซ์ 77 โปร 4U', 'AX77-P 3u', 'Yonex AX77-P (4UG5)'].every(term => ids(term).join() === r.id) &&
+      !ids('Astrox 77 Pro 5U').includes(r.id) && ids('4U').includes(r.id);
+  }],
+  ['กราฟและตารางใช้กรัมกับเพดานของเวตเดียวกัน และสืบถึงหน้า Yonex', () => {
+    const r = R('Yonex Astrox 77 Pro');
+    const heavy = RS_TEST.racketAtWeight(r, '3U');
+    const light = RS_TEST.racketAtWeight(r, '4U');
+    const noGrams = RS_TEST.racketAtWeight({ ...r, weightByClass: null }, '3U');
+    const held = RS_TEST.racketAtWeight({ ...r, weights: '3U, 4U, 5U' }, '5U');
+    return heavy.weight === 88 && light.weight === 83 && heavy.tension[1] === 28 && light.tension[1] === 27 &&
+      RS_TEST.profile(heavy)[4] > RS_TEST.profile(light)[4] && !noGrams.weight && held.tension === null &&
+      RS_TEST.exactWeightRating(r, '3U').proof?.source === r.officialUrl;
+  }],
   ['Axforce 80 Light: เพดานเริ่มต้น 29 lbs และขยับเป็น 30 lbs เมื่อเลือก 4U', () => {
     const tension = variant => sc('Li-Ning Axforce 80 Light', 'VS BG65', 'pro', 'control', { variant }).limits.cap;
     return tension('') === 29 && tension('5U') === 29 && tension('4U') === 30;
@@ -212,6 +228,31 @@ const cases = [
   ['ลิงก์จับคู่: ใช้ค่าเริ่มต้นเมื่อระดับหรือสไตล์ไม่ถูกต้อง', () => {
     const options = RS_TEST.matchLinkOptions({ level: 'unknown', style: 'toString', head: 'large', budget: '-1' });
     return options.level === 'intermediate' && options.style === 'attack' && options.head === 'large' && options.budget === undefined;
+  }],
+  ['ลิงก์จับคู่: รับปอนด์จากผู้ส่งเฉพาะชุดที่ยังตรวจเพดานได้', () => {
+    const res = sc('Yonex Astrox 77 Pro', 'VS BG65', 'intermediate', 'attack', { variant: '3U' });
+    const parse = RS_TEST.matchLinkOptions;
+    const options = parse({ r: 'yonex-astrox-77-pro', s: 'vs-bg65', variant: '3U', pounds: '25' });
+    return RS_TEST.sharedPounds(res, options.pounds) === 25 && RS_TEST.sharedPounds(res, 29) === null &&
+      RS_TEST.sharedPounds({ ...res, limits: { ...res.limits, needsWeight: true } }, 25) === null &&
+      parse({ pounds: '25' }).pounds === undefined;
+  }],
+  ['หาไม้แทน: เลือกไม้หน้าไวขึ้นที่ตรงเวตและมีราคาในงบ', () => {
+    const base = R('Yonex Astrox 77 Pro');
+    const faster = { ...base, id: 'faster', name: 'Faster', balance: 'head-light', price: 2200 };
+    const choices = [base, faster, { ...faster, id: 'over', price: 5000 }, { ...faster, id: 'unknown', price: '' },
+      { ...faster, id: 'different', weights: '3U', tensionByWeight: null }];
+    const found = RS_TEST.replacementCandidates(base, '4U', { goal: 'quick', budget: '4000' }, [base.id], choices);
+    return found.length === 1 && found[0].racket === faster && found[0].changes[5] > 0;
+  }],
+  ['เทียบเซ็ตอัป: รวมบันทึกที่ไม้ เวต เอ็น และปอนด์ตรงกัน', () => {
+    const first = { r: 'a', s: 'b', lbs: 24, o: { variant: '4U' }, feel: 'good', note: 'ครั้งแรก' };
+    const groups = RS_TEST.setupGroups([first, { ...first, note: 'ครั้งที่สอง' }, { ...first, lbs: 25 },
+      { ...first, o: { variant: '3U' } }, { ...first, o: undefined }]);
+    const repeated = [...groups].find(([, setup]) => setup.entries.length === 2);
+    const pair = RS_TEST.setupPair(groups, [repeated[0], repeated[0]]);
+    return groups.size === 4 && repeated[1].entries[0].note === 'ครั้งที่สอง' && pair[0] === repeated[0] &&
+      pair[1] !== pair[0] && groups.has(pair[1]);
   }],
   ['Import: รับไฟล์ไม้และเอ็นที่ถูกหมวด ปฏิเสธไฟล์ผิดหมวดและ ID ซ้ำ', () => {
     const parse = RS_TEST.parseImport;
