@@ -189,11 +189,22 @@
   const tray = document.getElementById('tray');
 
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const uiIcon = name => {
+    const paths = {
+      check: 'M5 12l4 4L19 6',
+      close: 'M6 6l12 12M18 6L6 18',
+      warning: 'M12 3L2 20h20L12 3zM12 9v5m0 3h.01',
+    };
+    return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
+  };
   // no photograph: a tile of the same size as the others, with the brand's first letters, so a row of cards stays level
   const noPhoto = x => `<div class="thumb ph" aria-hidden="true"><span>${esc(String(x.brand || '?').slice(0, 2))}</span></div>`;
-  const racketPhoto = racket => `<div class="racket-photo">${racket.img
-    ? `<img class="thumb" src="${esc(racket.img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}
-    ${noPhoto(racket)}</div>`;
+  const catalogPhoto = item => `<div class="racket-photo">${item.img
+    ? `<img class="thumb" src="${esc(item.img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}
+    ${noPhoto(item)}</div>`;
+  view.addEventListener('load', e => {
+    if (e.target.matches?.('.racket-photo img, .mcard-photo img')) e.target.dataset.loaded = 'true';
+  }, true);
   view.addEventListener('error', e => {
     if (e.target.matches?.('.racket-photo img, .mcard-photo img')) e.target.hidden = true;
   }, true);
@@ -405,7 +416,7 @@
   const stringProfile = s => S_KEYS.map(k => Number(s[k]) || 0);
 
   // ---------- small renderers ----------
-  function radar(axes, series, size = 340, clickable = false, racketComparison = false) {
+  function radar(axes, series, size = 340, clickable = false, racketComparison = false, maskPrefix = 'compare-radar-line') {
     const c = size / 2, R = size / 2 - 58, n = axes.length;
     const pt = (i, v) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [c + Math.cos(a) * R * v, c + Math.sin(a) * R * v]; };
     const poly = v => axes.map((_, i) => pt(i, typeof v === 'number' ? v : v[i]).map(x => x.toFixed(1)).join(',')).join(' ');
@@ -435,7 +446,7 @@
       const ordered = complete ? points : [...points.slice(gap + 1), ...points.slice(0, gap)];
       const path = ordered.map((point, index) => point ? `${ordered[index - 1] ? 'L' : 'M'}${point}` : '').join(' ') + (complete ? ' Z' : '');
       if (!path.trim()) return;
-      const mask = `compare-radar-line-${i}`;
+      const mask = `${maskPrefix}-${i}`;
       g += `<g class="compare-radar-series" style="--series:${i}">
         <mask id="${mask}" maskUnits="userSpaceOnUse" x="0" y="0" width="${size}" height="${size}">
           <path class="compare-radar-reveal" d="${path}" pathLength="1" fill="none" style="stroke:var(--color-light)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
@@ -449,7 +460,7 @@
       const [x, y] = pt(i, clamp(v / 10));
       g += `<circle class="rd" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" style="--series:${seriesIndex};fill:${s.color};stroke:var(--color-paper);stroke-width:2"><title>${esc(s.name)}: ${esc(axes[i])} ${Math.round(v * 10)}</title></circle>`;
     }));
-    return `<svg viewBox="-70 0 ${size + 140} ${size}" role="${racketComparison ? 'group' : 'img'}" aria-label="กราฟเรดาร์">${g}</svg>`;
+    return `<svg viewBox="-70 0 ${size + 140} ${size}" role="${racketComparison && clickable ? 'group' : 'img'}" aria-label="กราฟเรดาร์">${g}</svg>`;
   }
   const legend = sel => `<div class="legend">${sel.map((x, i) => `<span><i style="color:${COLORS[i]}"></i>${esc(full(x))}</span>`).join('')}</div>`;
 
@@ -500,8 +511,8 @@
       sorts: { auto: 'อัตโนมัติ', name: 'ชื่อรุ่น', year: 'ใหม่สุดก่อน', priceAsc: 'ราคาต่ำ → สูง', priceDesc: 'ราคาสูง → ต่ำ' },
       match: (x, f) => (!f.style || x.style === f.style) && (!f.balance || x.balance === f.balance) && (!f.flex || x.flex === f.flex) && (!f.level || (f.level === 'none' ? lvLo(x) < 0 : lvLo(x) <= ordIdx('level', f.level, -2) && ordIdx('level', f.level, -2) <= lvHi(x))),
       card: (r, pick) => `
-        ${racketPhoto(r)}
-        <span class="racket-tick" aria-hidden="true">✓</span>
+        ${catalogPhoto(r)}
+        <span class="racket-tick" aria-hidden="true">${uiIcon('check')}</span>
         <div class="racket-card-body">
           <p class="meta">${[r.brand, estimatedValue(r, 'year'), r.modelCode].filter(Boolean).map(esc).join(' / ')}</p>
           <h2 class="nm"><button class="racket-model-link" type="button" data-who="${esc(r.id)}" aria-label="ดูข้อมูล ${esc(full(r))}">${esc(r.name)}</button></h2>
@@ -562,7 +573,7 @@
       sorts: { name: 'เรียงตามชื่อ', repulsion: 'ดีดมากสุดก่อน', control: 'คุมดีสุดก่อน', durability: 'ทนสุดก่อน', priceAsc: 'ราคาต่ำ → สูง' },
       match: (x, f) => (!f.material || x.material === f.material) && (!f.gauge || gaugeGroup(x.gauge) === f.gauge),
       card: s => `
-        ${s.img ? `<img class="thumb" src="${esc(s.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : noPhoto(s)}
+        ${catalogPhoto(s)}
         <span class="tag">${esc(gaugeLabel(s))}</span>
         <div class="nm">${esc(full(s))}</div>
         <div class="meta">${esc(L.material[s.material] || '')}</div>
@@ -603,7 +614,7 @@
       sorts: { name: 'เรียงตามชื่อ', priceAsc: 'ราคาต่ำ → สูง', priceDesc: 'ราคาสูง → ต่ำ' },
       match: (x, f) => (!f.type || x.type === f.type) && (!f.grade || x.grade === f.grade) && (!f.spd || x.spd === f.spd),
       card: h => `
-        ${h.img ? `<img class="thumb" src="${esc(h.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : noPhoto(h)}
+        ${catalogPhoto(h)}
         <span class="tag ${h.type === 'nylon' ? 'speed' : h.type === 'goose' ? 'control' : h.type ? 'allround' : ''}">${lab(h, 'type') || '—'}</span>
         <div class="nm">${esc(full(h))}</div>
         <div class="meta">${[lab(h, 'grade'), h.speedText || (h.speed ? 'สปีด ' + h.speed : '')].filter(Boolean).map(esc).join(', ')}</div>
@@ -636,7 +647,7 @@
       sorts: { name: 'เรียงตามชื่อ', year: 'ใหม่สุดก่อน', priceAsc: 'ราคาต่ำ → สูง', priceDesc: 'ราคาสูง → ต่ำ' },
       match: (x, f) => (!f.width || x.width === f.width),
       card: o => `
-        ${o.img ? `<img class="thumb" src="${esc(o.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : noPhoto(o)}
+        ${catalogPhoto(o)}
         <span class="tag ${o.width === 'wide' ? 'control' : o.width ? 'speed' : ''}">${L.width[o.width] || '—'}</span>
         <div class="nm">${esc(full(o))}</div>
         <div class="meta">${[o.brand, o.year, o.weight ? o.weight + ' g' : ''].filter(Boolean).map(esc).join(', ')}</div>
@@ -671,7 +682,7 @@
       sorts: { name: 'เรียงตามชื่อ', year: 'ใหม่สุดก่อน', priceAsc: 'ราคาต่ำ → สูง' },
       match: (x, f) => (!f.height || x.height === f.height),
       card: k => `
-        ${k.img ? `<img class="thumb" src="${esc(k.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : noPhoto(k)}
+        ${catalogPhoto(k)}
         <span class="tag ${k.height ? 'allround' : ''}">${L.height[k.height] || '—'}</span>
         <div class="nm">${esc(full(k))}</div>
         <div class="meta">${[k.brand, k.year, k.pack ? k.pack + ' คู่' : ''].filter(Boolean).map(esc).join(', ')}</div>
@@ -753,43 +764,18 @@
   }
 
   const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const CATALOG_PHOTOS = ['li-ning-bladex-880-shida', 'victor-auraspeed-99', 'yonex-nanoflare-x5'];
   function racketHero(items) {
-    const featured = CATALOG_PHOTOS.map(id => items.find(racket => racket.id === id && racket.img)).filter(Boolean);
-    const photos = [...featured, ...items.filter(racket => racket.img && !featured.includes(racket))].slice(0, CATALOG_PHOTOS.length);
     return `<section class="catalog-hero" aria-labelledby="racket-catalog-heading">
       <div class="catalog-intro">
         <h1 id="racket-catalog-heading">หาไม้แบดที่ใช่</h1>
-        <p>ค้นหาไม้แล้วเลือกได้สูงสุด 3 รุ่นเพื่อเทียบสเปกและกราฟ</p>
+        <p>ค้นหาจาก ${items.length.toLocaleString('th-TH')} รุ่น เลือกได้สูงสุด 3 รุ่นเพื่อเทียบสเปกและกราฟ</p>
       </div>
-      ${photos.length ? `<div class="catalog-display">${photos.map(racket => `
-        <figure class="catalog-portrait">
-          ${racketPhoto(racket)}
-          <figcaption><span>${esc(racket.brand)}</span><strong>${esc(racket.name)}</strong></figcaption>
-        </figure>`).join('')}</div>` : ''}
     </section>`;
   }
-  // the opening scene of a gear page: three real products on tiles, one per slot; the ids are products whose photographs read well
-  // on a tile (clean grounds, strong colour); if one is gone from the data, the next product with a photograph stands in
-  const HERO = {
-    s: { title: 'เลือกเอ็น<em>ที่ใช่</em>', ids: ['hundred-jp-58-magnite', 'kizuna-z65x', 'li-ning-ns95'] },
-    h: { title: 'เลือกลูกแบด<em>ที่ใช่</em>', ids: ['apacs-aero-space-808', 'apacs-aero-space-900', 'apacs-aero-space-909'] },
-    o: { title: 'เลือกรองเท้า<em>ที่ใช่</em>', ids: ['asics-gel-rocket-11', 'asics-powerbreak-ff', 'asics-court-control-ff-4'] },
-    k: { title: 'เลือกถุงเท้า<em>ที่ใช่</em>', ids: ['vs-1226', 'li-ning-balance-socks', 'apacs-l-027-v'] },
-  };
-  function heroArt(kind, items) {
-    const used = new Set(), cards = [];
-    for (const id of HERO[kind].ids) {
-      const x = items.find(y => y.id === id && y.img) || items.find(y => y.img && !used.has(y.id));
-      if (x) { used.add(x.id); cards.push(x); }
-    }
-    const slot = ['attack', 'speed', 'control'];   // the three tiles' tints and places
-    return `<div class="hero-art" aria-hidden="true">${cards.map((x, i) => `<span class="hcard ${slot[i]}" style="--i:${i}"><img src="${esc(x.img)}" alt="" referrerpolicy="no-referrer"><span class="hn">${esc(full(x))}</span></span>`).join('')}</div>`;
-  }
   function viewCompare(kind) {
-    view.classList.toggle('has-hero', !!HERO[kind]);
     const rackets = kind === 'r';
     view.classList.toggle('racket-catalog', rackets);
+    view.classList.toggle('gear-catalog', !rackets);
     const cfg = KIND[kind], f = state.f[kind], items = db[kind];
     if (state.linkSel) {
       const { ids, weights } = compareSelection(state.linkSel, state.linkWeights, id => byId(kind, id));
@@ -811,10 +797,10 @@
     const specFilters = cfg.filters.map(k => sel(k, L[k], cfg.filterAll[k])).join('');
     const sortSelect = `<select name="sort" aria-label="เรียงตาม">${Object.entries(cfg.sorts).map(([k, v]) => `<option value="${k}" ${f.sort === k ? 'selected' : ''}>${v}</option>`).join('')}</select>`;
     const clearButton = '<button class="btn ghost" id="clr" type="button">ล้างตัวกรอง</button>';
+    const weightSelect = `<select name="variant" aria-label="เวตไม้"><option value="">ทุกเวต</option>${['2U', '3U', '4U', '5U', '6U', '7U', '8U', 'U', 'F'].map(weight => `<option${f.variant === weight ? ' selected' : ''}>${weight}</option>`).join('')}</select>`;
     const filters = rackets ? `<div class="filters catalog-filters" id="flt" data-open="false">
-        <div class="catalog-search"><div class="catalog-search-field">${searchIcon}${searchInput}</div>${brandSelect}${filterButton('catalog-refine')}</div>
+        <div class="catalog-search"><div class="catalog-search-field">${searchIcon}${searchInput}</div>${brandSelect}${weightSelect}${filterButton('catalog-refine')}</div>
         <div class="catalog-refine" id="catalog-refine" hidden>
-          <select name="variant" aria-label="เวตไม้"><option value="">ทุกเวต</option>${['2U', '3U', '4U', '5U', '6U', '7U', '8U', 'U', 'F'].map(weight => `<option${f.variant === weight ? ' selected' : ''}>${weight}</option>`).join('')}</select>
           ${specFilters}
           <label class="catalog-thai"><input type="checkbox" name="thaiShop" value="1"${f.thaiShop ? ' checked' : ''}> มีหน้าร้านไทย</label>
           ${clearButton}
@@ -825,15 +811,15 @@
         ${searchIcon}${searchInput}${filterButton('flt')}${brandSelect}${specFilters}${sortSelect}${clearButton}
       </div><div class="tiles" id="tiles"></div><div class="count muted small" id="cnt"></div>`;
 
-    view.innerHTML = `
-      ${rackets ? racketHero(items) : `
-        <h1>${HERO[kind] ? HERO[kind].title : cfg.title}</h1>
-        <p class="muted">เลือกได้สูงสุด 3 รุ่นเพื่อเทียบสเปก</p>
-        ${HERO[kind] ? heroArt(kind, items) : ''}`}
-      <div id="cmp"></div>
-      ${filters}
+    const results = `${filters}
       <div class="grid" id="grid" role="group" aria-label="รายการรุ่น"></div>
       <div class="more-row"><button class="btn" id="more" type="button" hidden></button></div>`;
+    view.innerHTML = rackets ? `<div id="cmp"></div>
+      <div class="catalog-workspace">
+        <div class="catalog-main">${racketHero(items)}${results}</div>
+        <aside class="compare-dock" id="compare-dock" aria-label="รายการเปรียบเทียบไม้"></aside>
+      </div>` : `<header class="catalog-hero"><div class="catalog-intro"><h1>${cfg.title}</h1><p>เลือกได้สูงสุด 3 รุ่นเพื่อเทียบสเปก</p></div></header>
+      <div id="cmp"></div>${results}`;
 
     const flt = view.querySelector('#flt');
     const filterToggle = view.querySelector('#flt-toggle');
@@ -962,6 +948,7 @@
       const rating = resolveRacketTension(racket, weight);
       summary.textContent = compareTensionValue(rating, racket);
       live.textContent = `${full(racket)}: ${summary.textContent}`;
+      renderRacketDock(sel);
       refreshReplacement(comparison, sel);
       remember(kind);
     });
@@ -1009,12 +996,12 @@
     more.hidden = left <= 0;
     more.textContent = `ดูเพิ่มอีก ${Math.min(PAGE, left)} รุ่น (เหลือ ${left})`;
     view.querySelector('#grid').innerHTML = list.length ? list.map(x => {
-      const picked = sel.includes(x.id);
+      const index = sel.indexOf(x.id), picked = index >= 0;
       const pick = kind === 'r'
-        ? `<button type="button" class="btn sm pickbtn" aria-pressed="${picked}" aria-label="เพิ่มเทียบ ${esc(full(x))}"><span aria-hidden="true">${racketPickLabel(picked)}</span></button>`
-        : `<button type="button" class="pickbtn" role="checkbox" aria-checked="${picked}" aria-label="เลือก ${esc(full(x))} เพื่อเทียบ"><span aria-hidden="true">${picked ? '✓' : ''}</span></button>`;
+        ? `<button type="button" class="btn sm pickbtn" aria-pressed="${picked}" aria-label="เลือก ${esc(full(x))} เพื่อเทียบ"><span aria-hidden="true">${racketPickLabel(picked)}</span></button>`
+        : `<button type="button" class="pickbtn" role="checkbox" aria-checked="${picked}" aria-label="เลือก ${esc(full(x))} เพื่อเทียบ"><span aria-hidden="true">${picked ? uiIcon('check') : ''}</span></button>`;
       const card = KIND[kind].card(x, pick);
-      return `<div class="item${picked ? ' sel' : ''}" data-id="${esc(x.id)}">${kind === 'r' ? card : pick + card}</div>`;
+      return `<div class="item${picked ? ' sel' : ''}" data-id="${esc(x.id)}"${kind === 'r' && picked ? ` data-series="${index + 1}"` : ''}>${kind === 'r' ? card : pick + card}</div>`;
     }).join('') : `<div class="empty"><p>${state.f[kind].q ? 'ไม่พบรุ่นที่ตรงกับการค้นหา' : 'ไม่พบรุ่นที่ตรงกับตัวกรอง'}</p><button class="btn" type="button" data-clear-all>ล้างการค้นหาและตัวกรอง</button></div>`;
   }
 
@@ -1033,12 +1020,16 @@
     const hadFocus = !rackets && document.activeElement?.classList.contains('pickbtn');
     if (!rackets) renderGrid(kind);
     const card = view.querySelector(`.item[data-id="${CSS.escape(id)}"]`);
-    if (card && rackets) {
-      const picked = i < 0;
-      const button = card.querySelector('.pickbtn');
-      card.classList.toggle('sel', picked);
-      button.setAttribute('aria-pressed', picked);
-      button.firstElementChild.textContent = racketPickLabel(picked);
+    if (rackets) {
+      view.querySelectorAll('#grid .item[data-id]').forEach(item => {
+        const slot = sel.indexOf(item.dataset.id), picked = slot >= 0;
+        const button = item.querySelector('.pickbtn');
+        item.classList.toggle('sel', picked);
+        if (picked) item.dataset.series = slot + 1;
+        else delete item.dataset.series;
+        button.setAttribute('aria-pressed', picked);
+        button.firstElementChild.textContent = racketPickLabel(picked);
+      });
     } else if (card) {
       if (hadFocus) card.querySelector('.pickbtn').focus({ preventScroll: true });
       card.classList.add('just'); setTimeout(() => card.classList.remove('just'), 500);
@@ -1078,7 +1069,7 @@
         <div><p class="small muted">${esc(racket.brand)}</p><h3>${esc(racket.name)}</h3>
           ${racket.modelCode ? `<p class="compare-code small muted">${esc(racket.modelCode)}</p>` : ''}
         </div>
-        <button class="compare-remove" type="button" data-rm="${esc(racket.id)}" aria-label="เอา ${esc(full(racket))} ออกจากรายการเทียบ">×</button>
+        <button class="compare-remove" type="button" data-rm="${esc(racket.id)}" aria-label="เอา ${esc(full(racket))} ออกจากรายการเทียบ">${uiIcon('close')}</button>
       </header>
       <p class="compare-model-price"><span class="small muted">ราคา</span><strong>${racket.price ? esc(estimatedValue(racket, 'price', baht(racket.price))) : '—'}</strong></p>
       <dl class="compare-model-specs">${specs.map(([label, value, attributes = '']) => `<div><dt>${label}</dt><dd${attributes}>${esc(value || '—')}</dd></div>`).join('')}</dl>
@@ -1198,7 +1189,7 @@
     const table = `<div class="${state.hideSame ? 'hide-same' : ''}">${specTable(cfg.spec, sel, rackets)}</div>`;
     const overview = rackets ? '' : `<div class="heads" style="grid-template-columns:repeat(${sel.length},minmax(0,1fr))">
           ${sel.map((x, i) => `<div class="head" style="--c:${COLORS[i]}">
-            <button class="x" data-rm="${esc(x.id)}" aria-label="เอาออก">×</button>
+            <button class="x" data-rm="${esc(x.id)}" aria-label="เอาออก">${uiIcon('close')}</button>
             <div class="nm">${esc(full(x))}</div>
             <div class="small muted">${KIND[kind].sub(x)}</div>
           </div>`).join('')}
@@ -1236,7 +1227,7 @@
         <div class="compare-actions">
           <button class="btn sm ghost" type="button" data-choose-racket>เลือกรุ่น</button>
           <button class="btn sm ghost" type="button" data-share>แชร์ลิงก์</button>
-          <button class="compare-remove" type="button" data-close aria-label="ปิดผลเทียบ">×</button>
+          <button class="compare-remove" type="button" data-close aria-label="ปิดผลเทียบ">${uiIcon('close')}</button>
         </div>
       </header>
       <div class="compare-models" style="--models:${sel.length}">${sel.map(compareRacketOverview).join('')}</div>
@@ -1390,7 +1381,7 @@
     }
     const r = byId('r', id); if (!r) return;
     const local = thaiRacketListing(r);
-    d.innerHTML = `<button class="btn sm ghost x-btn" type="button" data-close-who aria-label="ปิด">×</button>${whoOne(r, true, 'data-who')}<p class="who-shop">${local ? link(local, 'ดูหน้าร้านไทย') : shopee(r)}</p>`;
+    d.innerHTML = `<button class="btn sm ghost x-btn" type="button" data-close-who aria-label="ปิด">${uiIcon('close')}</button>${whoOne(r, true, 'data-who')}<p class="who-shop">${local ? link(local, 'ดูหน้าร้านไทย') : shopee(r)}</p>`;
     if (!d.open) d.showModal();
     d.scrollTop = 0;
   }
@@ -1438,7 +1429,7 @@
         <div class="rank-head">
           <h3>${esc(axes[rk.axis])}, ${rk.low ? 'ต่ำสุด' : 'สูงสุด'} 10 อันดับ</h3>
           <button class="btn sm" type="button" data-rk="flip">${rk.low ? 'สลับดูสูงสุด' : 'สลับดูต่ำสุด'}</button>
-          <button class="btn sm ghost x-btn" type="button" data-rk="close" aria-label="ปิด">×</button>
+          <button class="btn sm ghost x-btn" type="button" data-rk="close" aria-label="ปิด">${uiIcon('close')}</button>
         </div>
         <ol class="rank-list">${top.map((o, i) => `
           <li class="${sel.includes(o.x.id) ? 'sel' : ''}" data-add="${esc(o.x.id)}" role="button" tabindex="0">
@@ -1464,8 +1455,59 @@
   }
   const live = document.getElementById('live');
   const say = msg => { if (live) live.textContent = msg; };
+  function renderRacketDock(rackets) {
+    const dock = view.querySelector('#compare-dock');
+    if (!dock) return;
+    const focused = dock.contains(document.activeElement) ? document.activeElement.dataset.rm : null;
+    const previousIndex = focused ? Array.from(dock.querySelectorAll('[data-rm]')).findIndex(button => button.dataset.rm === focused) : -1;
+    const n = rackets.length;
+    const series = rackets.map((racket, i) => ({
+      name: full(racket), color: COLORS[i], values: racketProfile(racketAtWeight(racket, state.compareWeights.get(racket.id))),
+    }));
+    dock.innerHTML = `<div class="dock-heading"><div><h2>รายการเปรียบเทียบ</h2><p class="small muted">เลือกแล้ว ${n} จาก 3 รุ่น</p></div>
+        <button class="btn ghost sm" type="button" data-a="clear"${n ? '' : ' disabled'}>ล้าง</button></div>
+      <div class="dock-picks">${rackets.map((racket, i) => `<div class="dock-pick" data-series="${i + 1}">
+          <span class="series-key" aria-hidden="true"></span>${catalogPhoto(racket)}
+          <div class="dock-model"><span class="small muted">${esc(racket.brand)}</span><strong>${esc(racket.name)}</strong></div>
+          <button class="dock-remove" type="button" data-rm="${esc(racket.id)}" aria-label="เอา ${esc(full(racket))} ออก">${uiIcon('close')}</button>
+        </div>`).join('')}
+        ${n < 3 ? `<button class="dock-empty" type="button" data-a="choose">+ ${n ? 'เพิ่มไม้รุ่นถัดไป' : 'เลือกไม้จากรายการ'}</button>` : ''}</div>
+      <div class="dock-chart radar"><div class="dock-chart-heading"><h3>กราฟเปรียบเทียบไม้</h3><span class="small muted">คะแนน 0–10</span></div>
+        ${radar(R_AXES, series, 300, false, true, 'dock-radar-line')}
+        <p class="small muted">${n ? 'คำนวณจากสเปกและเวตที่เลือกเมื่อมีข้อมูล' : 'เลือกไม้เพื่อดูกราฟบุคลิก'}${series.some(item => item.values.some(value => value == null)) ? ' · บางแกนยังไม่มีข้อมูล' : ''}</p></div>
+      <p class="dock-notice note small" hidden></p>
+      <button class="btn primary dock-go" type="button" data-a="go"${n ? '' : ' disabled'}>${n < 2 ? 'ดูสเปกไม้' : `ดูผลเปรียบเทียบ ${n} รุ่น`}</button>`;
+    dock.onclick = e => handleCompareSelection('r', e);
+    if (previousIndex >= 0 && n) dock.querySelectorAll('[data-rm]')[Math.min(previousIndex, n - 1)]?.focus({ preventScroll: true });
+  }
+
+  function handleCompareSelection(kind, e) {
+    const rackets = kind === 'r', selected = state.sel[kind];
+    const rm = e.target.closest('[data-rm]');
+    if (rm) {
+      toggle(kind, rm.dataset.rm);
+      if (rackets && !selected.length) view.querySelector('#flt input[name="q"]')?.focus({ preventScroll: true });
+      return;
+    }
+    const a = e.target.closest('[data-a]')?.dataset.a;
+    if (a === 'go' && selected.length) {
+      state.open[kind] = true;
+      renderCompare(kind, { animate: rackets });
+      view.querySelector('#cmp').scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
+      if (rackets) view.querySelector('#racket-compare-heading')?.focus({ preventScroll: true });
+    } else if (a === 'clear') {
+      state.sel[kind] = [];
+      if (rackets) state.compareWeights.clear();
+      renderGrid(kind); renderCompare(kind);
+      if (rackets) view.querySelector('#flt input[name="q"]')?.focus({ preventScroll: true });
+    } else if (a === 'choose') {
+      view.querySelector('#flt input[name="q"]')?.focus();
+    }
+  }
+
   function updateTray(kind) {
     const rackets = kind === 'r', selected = state.sel[kind], n = selected.length;
+    if (rackets) renderRacketDock(selected.map(id => byId(kind, id)).filter(Boolean));
     say(n ? `เลือกไว้ ${n} รุ่น` : '');
     const opening = rackets && n === 1 && tray.hidden && !state.open[kind];
     tray.classList.toggle('racket-tray', rackets);
@@ -1483,45 +1525,23 @@
         const x = byId(kind, id);
         const entering = rackets && oldIds.size && !oldIds.has(id);
         const name = esc(x ? (rackets ? full(x) : x.name) : id);
-        return `<span class="pick${entering ? ' racket-pick-enter' : ''}" data-pick-id="${esc(id)}" style="--c:${COLORS[i]}"><span class="pn" title="${name}">${name}</span><button type="button" data-rm="${esc(id)}" aria-label="เอา ${esc(x ? full(x) : id)} ออก">×</button></span>`;
+        return `<span class="pick${entering ? ' racket-pick-enter' : ''}" data-pick-id="${esc(id)}" style="--c:${COLORS[i]}"><span class="pn" title="${name}">${name}</span><button type="button" data-rm="${esc(id)}" aria-label="เอา ${esc(x ? full(x) : id)} ออก">${uiIcon('close')}</button></span>`;
       }).join('')}</span>
-      <button class="btn primary sm" type="button" data-a="go" aria-label="${n < 2 ? 'ดูสเปก 1 รุ่น' : `เทียบ ${n} รุ่น`}">${n < 2 ? (rackets ? 'ดูสเปก' : 'ดูสเปก 1 รุ่น') : (rackets ? 'เทียบ' : `เทียบ ${n} รุ่น`)}</button>
+      <button class="btn primary sm" type="button" data-a="go" aria-label="${n < 2 ? 'ดูสเปก 1 รุ่น' : `เทียบ ${n} รุ่น`}">${n < 2 ? (rackets ? 'ดูสเปก' : 'ดูสเปก 1 รุ่น') : `เทียบ ${n} รุ่น`}</button>
       <button class="btn ghost sm" type="button" data-a="clear" aria-label="ล้างรายการที่เลือก">ล้าง</button>
       <span class="tray-notice" hidden></span>`;
     if (scrollLeft) tray.querySelector('.picks').scrollLeft = scrollLeft;
     if (focusedIndex >= 0 && rackets) {
       tray.querySelectorAll('.pick button')[Math.min(focusedIndex, n - 1)]?.focus({ preventScroll: true });
     }
-    tray.onclick = e => {
-      const rm = e.target.closest('[data-rm]');
-      if (rm) {
-        toggle(kind, rm.dataset.rm);
-        if (rackets && !selected.length) view.querySelector('#flt input[name="q"]')?.focus({ preventScroll: true });
-        return;
-      }
-      const a = e.target.closest('[data-a]')?.dataset.a;
-      if (a === 'go') {
-        state.open[kind] = true;
-        renderCompare(kind, { animate: rackets });
-        view.querySelector('#cmp').scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
-        if (rackets) view.querySelector('#racket-compare-heading')?.focus({ preventScroll: true });
-      }
-      if (a === 'clear') {
-        state.sel[kind] = [];
-        if (kind === 'r') state.compareWeights.clear();
-        renderGrid(kind); renderCompare(kind);
-        if (rackets) view.querySelector('#flt input[name="q"]')?.focus({ preventScroll: true });
-      }
-    };
+    tray.onclick = e => handleCompareSelection(kind, e);
   }
   function flashTray(msg) {
     say(msg);
-    const notice = tray.querySelector('.tray-notice');
-    if (!notice) return;
-    notice.textContent = msg;
-    notice.hidden = false;
+    const notices = [tray.querySelector('.tray-notice'), view.querySelector('.dock-notice')].filter(Boolean);
+    notices.forEach(notice => { notice.textContent = msg; notice.hidden = false; });
     clearTimeout(trayTimer);
-    trayTimer = setTimeout(() => { notice.hidden = true; }, 2400);
+    trayTimer = setTimeout(() => notices.forEach(notice => { notice.hidden = true; }), 2400);
   }
 
   // ---------- match ----------
@@ -1975,8 +1995,8 @@
 
     const matchSettings = rows => rows.map(([key, label, values]) => seg(key, label, values)).join('');
     view.innerHTML = `
-      <header class="match-heading"><h1>จับคู่ไม้ + เอ็น</h1><button class="btn sm ghost" type="button" data-mshare>แชร์ผล</button></header>
-      <div class="mpick">
+      <header class="match-heading"><h1>จับคู่ไม้ + เอ็น</h1><div class="match-heading-actions"><button class="btn sm primary match-result-jump" type="button" data-mjump>ดูผล</button><button class="btn sm ghost" type="button" data-mshare>แชร์ผล</button></div></header>
+      <div class="match-workspace"><div class="match-inputs"><div class="mpick">
         <div class="mcard" id="pick-r"></div>
         <div class="mcard" id="pick-s"></div>
       </div>
@@ -1985,7 +2005,7 @@
         <details class="match-more"><summary>ตั้งค่าเพิ่มเติม <span class="muted small" data-more-count hidden></span></summary>
           <div class="msegs">${matchSettings(MATCH_OPTIONS.slice(2))}</div>
         </details>
-      </div>
+      </div></div>
       <div id="mres">
         <div class="mhero">
           <section class="mscore match-score" aria-labelledby="match-score-heading">
@@ -2015,9 +2035,14 @@
           </div>
         </section>
         <div class="match-alternatives"></div>
-      </div>
+      </div></div>
       <section class="mlog" id="mlog"></section>`;
     logEvents();
+    view.querySelector('[data-mjump]').onclick = () => {
+      const heading = view.querySelector('#match-score-heading');
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
+    };
 
     // each picker: the chosen item as a card, and a search box that lists matches with their pictures
     const card = kind => {
@@ -2237,10 +2262,10 @@
       const setup = [`ไม้ ${full(r)}${weight ? ' ' + weight : ''}`, `เอ็น ${full(s)}`, `ความตึง ${displayed} lbs`].join('\n');
       tension.querySelector('[data-copy-setup]').onclick = e => copyText(e.currentTarget, 'คัดลอกเซ็ตอัป', setup);
     }
-    const reason = (type, icon, text) => `<li><span class="${type}" aria-hidden="true">${icon}</span><span>${esc(text)}</span></li>`;
-    result.querySelector('[data-match-reasons="ok"]').innerHTML = ok.map(([, text]) => reason('ok', '✓', text)).join('') || '<li class="muted">ไม่มีจุดเด่นเป็นพิเศษ</li>';
+    const reason = (type, name, text) => `<li><span class="${type}" aria-hidden="true">${uiIcon(name)}</span><span>${esc(text)}</span></li>`;
+    result.querySelector('[data-match-reasons="ok"]').innerHTML = ok.map(([, text]) => reason('ok', 'check', text)).join('') || '<li class="muted">ไม่มีจุดเด่นเป็นพิเศษ</li>';
     const cautions = curNote ? [curNote, ...wn.map(([, text]) => text)] : wn.map(([, text]) => text);
-    result.querySelector('[data-match-reasons="wn"]').innerHTML = cautions.map(text => reason('wn', '!', text)).join('') || '<li class="muted">ไม่มีข้อควรระวัง</li>';
+    result.querySelector('[data-match-reasons="wn"]').innerHTML = cautions.map(text => reason('wn', 'warning', text)).join('') || '<li class="muted">ไม่มีข้อควรระวัง</li>';
     result.querySelector('.match-alternatives').innerHTML = `
       <h2>เอ็นที่น่าลองกับไม้นี้</h2>
       <div class="malts">${goals.map(([tag, a]) => altCard(a, 's', tag)).join('')}</div>
@@ -2767,7 +2792,7 @@
     tray.hidden = true;
     view.onclick = null;
     view.onpointermove = null;
-    view.classList.remove('has-hero', 'racket-catalog');
+    view.classList.remove('racket-catalog', 'gear-catalog');
     if (v === 'strings') viewCompare('s');
     else if (v === 'shuttles') viewCompare('h');
     else if (v === 'shoes') viewCompare('o');

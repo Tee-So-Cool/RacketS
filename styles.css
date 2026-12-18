@@ -5,15 +5,15 @@
 :root {
   /* Each comparison series has a colour and a line style. */
   --s1: var(--color-accent);
-  --s2: oklch(77% 0.10 214);
-  --s3: oklch(89% 0.065 87);
+  --s2: #b5b5b5;
+  --s3: #888888;
   --color-good: var(--color-accent);
   --color-warn: var(--color-accent-2);
   --color-bad: var(--color-accent-2);
   --line-soft: color-mix(in oklab, var(--color-light) 11%, transparent);
   --fill-soft: color-mix(in oklab, var(--color-light) 5%, transparent);
-  --field-edge: oklch(52% 0.02 55);
-  --control-h: 40px;
+  --field-edge: #696969;
+  --control-h: 44px;
   --control-h-sm: 32px;
 }
 
@@ -252,8 +252,8 @@ table.spec a:hover { text-decoration-color: var(--color-accent-hi); }
    Product cards, series colours and axis rankings
    ===================================================================== */
 :root {
-  --style-attack: oklch(70% 0.19 25); --style-speed: oklch(74% 0.14 252); --style-control: oklch(78% 0.14 160); --style-allround: oklch(84% 0.13 85);
-  --medal-1: oklch(84% 0.15 88); --medal-2: oklch(82% 0.02 60); --medal-3: oklch(72% 0.09 55);
+  --style-attack: #f2f2f0; --style-speed: #c4c4c2; --style-control: #d7d7d5; --style-allround: #b8b8b6;
+  --medal-1: #f3f3f1; --medal-2: #d6d6d4; --medal-3: #b5b5b3;
   --radar-well: color-mix(in oklab, var(--color-light) 3%, transparent);
 }
 h1 { font-size: clamp(2rem, 1.4rem + 2vw, 2.75rem); }
@@ -313,7 +313,7 @@ h1, h2, .head .nm, .verdict, .tension, .logo { font-weight: var(--display-weight
 .pos-2 { background: var(--medal-2); color: var(--color-accent-ink); }
 .pos-3 { background: var(--medal-3); color: var(--color-accent-ink); }
 .rank-list .track { height: 8px; background: var(--color-paper-3); border-radius: var(--radius-pill); overflow: hidden; }
-.rank-list .fill { display: block; height: 100%; border-radius: var(--radius-pill); background: linear-gradient(90deg, color-mix(in oklab, var(--s1) 55%, var(--color-light)), var(--s1)); }
+.rank-list .fill { display: block; height: 100%; border-radius: var(--radius-pill); background: var(--s1); }
 .rank > p { margin-top: var(--space-sm); }
 @media (max-width: 40rem) {
   .rank { padding: var(--space-md); }
@@ -351,9 +351,11 @@ h1, h2, .head .nm, .verdict, .tension, .logo { font-weight: var(--display-weight
 .picks { display: flex; gap: var(--space-2xs); min-width: 0; overflow-x: auto; scrollbar-width: none; }
 .pick {
   display: inline-flex; align-items: center; gap: var(--space-3xs); max-width: 180px; padding-left: var(--space-xs);
-  border-radius: var(--radius-pill); background: var(--fill-soft); box-shadow: inset 3px 0 0 var(--c); font-size: var(--text-sm);
+  border: 1px solid var(--c); border-radius: var(--radius-inner); background: var(--fill-soft); font-size: var(--text-sm);
   overflow: hidden; text-overflow: ellipsis;
 }
+.pick:nth-child(2) { border-style: dashed; }
+.pick:nth-child(3) { border-style: dotted; }
 .pick button {
   flex: none; width: 28px; height: 28px; border: 0; border-radius: 50%; background: transparent; color: var(--color-muted); cursor: pointer; font-size: var(--text-md);
   transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);

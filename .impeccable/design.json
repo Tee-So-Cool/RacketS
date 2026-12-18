@@ -1,0 +1,494 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T10:12:14Z",
+  "title": "Design System: RacketS",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Matte Black",
+        "canonical": "#0d0d0d",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.0)",
+          "oklch(25% 0.0000 0.0)",
+          "oklch(37% 0.0000 0.0)",
+          "oklch(49% 0.0000 0.0)",
+          "oklch(61% 0.0000 0.0)",
+          "oklch(73% 0.0000 0.0)",
+          "oklch(85% 0.0000 0.0)",
+          "oklch(95% 0.0000 0.0)"
+        ]
+      },
+      "paper-2": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "#181818",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.0)",
+          "oklch(25% 0.0000 0.0)",
+          "oklch(37% 0.0000 0.0)",
+          "oklch(49% 0.0000 0.0)",
+          "oklch(61% 0.0000 0.0)",
+          "oklch(73% 0.0000 0.0)",
+          "oklch(85% 0.0000 0.0)",
+          "oklch(95% 0.0000 0.0)"
+        ]
+      },
+      "paper-3": {
+        "role": "neutral",
+        "displayName": "Charcoal",
+        "canonical": "#242424",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.0)",
+          "oklch(25% 0.0000 0.0)",
+          "oklch(37% 0.0000 0.0)",
+          "oklch(49% 0.0000 0.0)",
+          "oklch(61% 0.0000 0.0)",
+          "oklch(73% 0.0000 0.0)",
+          "oklch(85% 0.0000 0.0)",
+          "oklch(95% 0.0000 0.0)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Warm White",
+        "canonical": "#f5f5f3",
+        "tonalRamp": [
+          "oklch(15% 0.0009 106.4)",
+          "oklch(25% 0.0017 106.4)",
+          "oklch(37% 0.0023 106.4)",
+          "oklch(49% 0.0026 106.4)",
+          "oklch(61% 0.0026 106.4)",
+          "oklch(73% 0.0023 106.4)",
+          "oklch(85% 0.0017 106.4)",
+          "oklch(95% 0.0009 106.4)"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Silver",
+        "canonical": "#d1d1cf",
+        "tonalRamp": [
+          "oklch(15% 0.0010 106.5)",
+          "oklch(25% 0.0018 106.5)",
+          "oklch(37% 0.0023 106.5)",
+          "oklch(49% 0.0027 106.5)",
+          "oklch(61% 0.0027 106.5)",
+          "oklch(73% 0.0023 106.5)",
+          "oklch(85% 0.0018 106.5)",
+          "oklch(95% 0.0010 106.5)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Silver",
+        "canonical": "#b0b0ae",
+        "tonalRamp": [
+          "oklch(15% 0.0010 106.5)",
+          "oklch(25% 0.0018 106.5)",
+          "oklch(37% 0.0024 106.5)",
+          "oklch(49% 0.0028 106.5)",
+          "oklch(61% 0.0028 106.5)",
+          "oklch(73% 0.0024 106.5)",
+          "oklch(85% 0.0018 106.5)",
+          "oklch(95% 0.0010 106.5)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Structural Hairline",
+        "canonical": "#414141",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.0)",
+          "oklch(25% 0.0000 0.0)",
+          "oklch(37% 0.0000 0.0)",
+          "oklch(49% 0.0000 0.0)",
+          "oklch(61% 0.0000 0.0)",
+          "oklch(73% 0.0000 0.0)",
+          "oklch(85% 0.0000 0.0)",
+          "oklch(95% 0.0000 0.0)"
+        ]
+      },
+      "line-soft": {
+        "role": "neutral",
+        "displayName": "Soft Hairline",
+        "canonical": "#353535",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.0)",
+          "oklch(25% 0.0000 0.0)",
+          "oklch(37% 0.0000 0.0)",
+          "oklch(49% 0.0000 0.0)",
+          "oklch(61% 0.0000 0.0)",
+          "oklch(73% 0.0000 0.0)",
+          "oklch(85% 0.0000 0.0)",
+          "oklch(95% 0.0000 0.0)"
+        ]
+      },
+      "fill-soft": {
+        "role": "neutral",
+        "displayName": "Control Fill",
+        "canonical": "#222222",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.0)",
+          "oklch(25% 0.0000 0.0)",
+          "oklch(37% 0.0000 0.0)",
+          "oklch(49% 0.0000 0.0)",
+          "oklch(61% 0.0000 0.0)",
+          "oklch(73% 0.0000 0.0)",
+          "oklch(85% 0.0000 0.0)",
+          "oklch(95% 0.0000 0.0)"
+        ]
+      },
+      "field-edge": {
+        "role": "neutral",
+        "displayName": "Field Edge",
+        "canonical": "#696969",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.0)",
+          "oklch(25% 0.0000 0.0)",
+          "oklch(37% 0.0000 0.0)",
+          "oklch(49% 0.0000 0.0)",
+          "oklch(61% 0.0000 0.0)",
+          "oklch(73% 0.0000 0.0)",
+          "oklch(85% 0.0000 0.0)",
+          "oklch(95% 0.0000 0.0)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Action White",
+        "canonical": "#f2f2f0",
+        "tonalRamp": [
+          "oklch(15% 0.0009 106.4)",
+          "oklch(25% 0.0017 106.4)",
+          "oklch(37% 0.0023 106.4)",
+          "oklch(49% 0.0027 106.4)",
+          "oklch(61% 0.0027 106.4)",
+          "oklch(73% 0.0023 106.4)",
+          "oklch(85% 0.0017 106.4)",
+          "oklch(95% 0.0009 106.4)"
+        ]
+      },
+      "accent-ink": {
+        "role": "primary",
+        "displayName": "Action Ink",
+        "canonical": "#141414",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.0)",
+          "oklch(25% 0.0000 0.0)",
+          "oklch(37% 0.0000 0.0)",
+          "oklch(49% 0.0000 0.0)",
+          "oklch(61% 0.0000 0.0)",
+          "oklch(73% 0.0000 0.0)",
+          "oklch(85% 0.0000 0.0)",
+          "oklch(95% 0.0000 0.0)"
+        ]
+      },
+      "accent-deep": {
+        "role": "primary",
+        "displayName": "Pressed Silver",
+        "canonical": "#c7c7c5",
+        "tonalRamp": [
+          "oklch(15% 0.0010 106.5)",
+          "oklch(25% 0.0018 106.5)",
+          "oklch(37% 0.0023 106.5)",
+          "oklch(49% 0.0028 106.5)",
+          "oklch(61% 0.0028 106.5)",
+          "oklch(73% 0.0023 106.5)",
+          "oklch(85% 0.0018 106.5)",
+          "oklch(95% 0.0010 106.5)"
+        ]
+      },
+      "accent-hi": {
+        "role": "primary",
+        "displayName": "Pure White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.0)",
+          "oklch(25% 0.0000 0.0)",
+          "oklch(37% 0.0000 0.0)",
+          "oklch(49% 0.0000 0.0)",
+          "oklch(61% 0.0000 0.0)",
+          "oklch(73% 0.0000 0.0)",
+          "oklch(85% 0.0000 0.0)",
+          "oklch(95% 0.0000 0.0)"
+        ]
+      },
+      "well": {
+        "role": "neutral",
+        "displayName": "Photographic White",
+        "canonical": "#eeeeec",
+        "tonalRamp": [
+          "oklch(15% 0.0009 106.5)",
+          "oklch(25% 0.0017 106.5)",
+          "oklch(37% 0.0023 106.5)",
+          "oklch(49% 0.0027 106.5)",
+          "oklch(61% 0.0027 106.5)",
+          "oklch(73% 0.0023 106.5)",
+          "oklch(85% 0.0017 106.5)",
+          "oklch(95% 0.0009 106.5)"
+        ]
+      },
+      "well-muted": {
+        "role": "neutral",
+        "displayName": "Well Gray",
+        "canonical": "#555555",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.0)",
+          "oklch(25% 0.0000 0.0)",
+          "oklch(37% 0.0000 0.0)",
+          "oklch(49% 0.0000 0.0)",
+          "oklch(61% 0.0000 0.0)",
+          "oklch(73% 0.0000 0.0)",
+          "oklch(85% 0.0000 0.0)",
+          "oklch(95% 0.0000 0.0)"
+        ]
+      },
+      "series-2": {
+        "role": "neutral",
+        "displayName": "Series Silver",
+        "canonical": "#b5b5b5",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.0)",
+          "oklch(25% 0.0000 0.0)",
+          "oklch(37% 0.0000 0.0)",
+          "oklch(49% 0.0000 0.0)",
+          "oklch(61% 0.0000 0.0)",
+          "oklch(73% 0.0000 0.0)",
+          "oklch(85% 0.0000 0.0)",
+          "oklch(95% 0.0000 0.0)"
+        ]
+      },
+      "series-3": {
+        "role": "neutral",
+        "displayName": "Series Gray",
+        "canonical": "#888888",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.0)",
+          "oklch(25% 0.0000 0.0)",
+          "oklch(37% 0.0000 0.0)",
+          "oklch(49% 0.0000 0.0)",
+          "oklch(61% 0.0000 0.0)",
+          "oklch(73% 0.0000 0.0)",
+          "oklch(85% 0.0000 0.0)",
+          "oklch(95% 0.0000 0.0)"
+        ]
+      },
+      "accent-2": {
+        "role": "neutral",
+        "displayName": "Status Silver",
+        "canonical": "#bdbdbb",
+        "tonalRamp": [
+          "oklch(15% 0.0010 106.5)",
+          "oklch(25% 0.0018 106.5)",
+          "oklch(37% 0.0024 106.5)",
+          "oklch(49% 0.0028 106.5)",
+          "oklch(61% 0.0028 106.5)",
+          "oklch(73% 0.0024 106.5)",
+          "oklch(85% 0.0018 106.5)",
+          "oklch(95% 0.0010 106.5)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Page heading",
+        "purpose": "Compact route heading; 1.65rem at 42rem and below."
+      },
+      "headline": {
+        "displayName": "Dock heading",
+        "purpose": "Selection panel title."
+      },
+      "title": {
+        "displayName": "Equipment model",
+        "purpose": "Catalogue model title; 0.95rem at the compact breakpoint."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Main reading text and specification detail."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Control labels and compact metadata."
+      },
+      "micro": {
+        "displayName": "Micro",
+        "purpose": "Brand, year, units and supporting labels."
+      },
+      "score": {
+        "displayName": "Match score",
+        "purpose": "Large tabular match result."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-float",
+        "value": "0 12px 28px rgb(0 0 0 / 0.35)",
+        "purpose": "Tray, navigation menu and matching dropdown."
+      },
+      {
+        "name": "glass-hi",
+        "value": "inset 0 0 0 1px #383838",
+        "purpose": "Shared equipment tray inner edge."
+      },
+      {
+        "name": "soft-inset",
+        "value": "inset 0 0 0 1px #353535",
+        "purpose": "Secondary buttons and selected compact control outlines."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Standard control transitions and panel entrances."
+      },
+      {
+        "name": "dur-micro",
+        "value": "150ms",
+        "purpose": "Small control changes."
+      },
+      {
+        "name": "dur-short",
+        "value": "180ms",
+        "purpose": "Short responses and score meter transitions."
+      },
+      {
+        "name": "dur-long",
+        "value": "420ms",
+        "purpose": "Equipment comparison panel entrance."
+      },
+      {
+        "name": "racket-selection",
+        "value": "160ms",
+        "purpose": "Selection borders and pick feedback."
+      },
+      {
+        "name": "racket-tray",
+        "value": "190ms",
+        "purpose": "Racket tray entrance."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-content",
+        "value": "40rem"
+      },
+      {
+        "name": "compact-catalogue",
+        "value": "42rem"
+      },
+      {
+        "name": "single-column-charts",
+        "value": "52rem"
+      },
+      {
+        "name": "reduced-gutter",
+        "value": "60rem"
+      },
+      {
+        "name": "desktop-dock",
+        "value": "69rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Standard primary button for a user action.",
+      "html": "<button class=\"ds-button-primary\" type=\"button\">ดูผลเปรียบเทียบ</button>",
+      "css": ".ds-button-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 24px;border:0;border-radius:6px;box-sizing:border-box;cursor:pointer;white-space:nowrap;font:500 1rem/1.55 \"IBM Plex Sans Thai\", ui-sans-serif, sans-serif;transition:background-color 150ms cubic-bezier(0.16, 1, 0.3, 1),transform 150ms cubic-bezier(0.16, 1, 0.3, 1);background:#f2f2f0;color:#141414;font-weight:600;}.ds-button-primary:hover{background:#c7c7c5}.ds-button-primary:active{transform:translateY(1px)}.ds-button-primary:focus-visible{outline:2px solid #fff;outline-offset:2px}.ds-button-primary:disabled{opacity:.45;cursor:not-allowed;transform:none}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Standard secondary button for a user action.",
+      "html": "<button class=\"ds-button-secondary\" type=\"button\">โหลดเพิ่มเติม</button>",
+      "css": ".ds-button-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 24px;border:0;border-radius:6px;box-sizing:border-box;cursor:pointer;white-space:nowrap;font:500 1rem/1.55 \"IBM Plex Sans Thai\", ui-sans-serif, sans-serif;transition:background-color 150ms cubic-bezier(0.16, 1, 0.3, 1),transform 150ms cubic-bezier(0.16, 1, 0.3, 1);background:#222222;color:#f5f5f3;box-shadow:inset 0 0 0 1px #353535;}.ds-button-secondary:hover{background:color-mix(in oklab, #fff 9%, transparent)}.ds-button-secondary:active{transform:translateY(1px)}.ds-button-secondary:focus-visible{outline:2px solid #fff;outline-offset:2px}.ds-button-secondary:disabled{opacity:.45;cursor:not-allowed;transform:none}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Standard ghost button for a user action.",
+      "html": "<button class=\"ds-button-ghost\" type=\"button\">ล้างตัวกรอง</button>",
+      "css": ".ds-button-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 24px;border:0;border-radius:6px;box-sizing:border-box;cursor:pointer;white-space:nowrap;font:500 1rem/1.55 \"IBM Plex Sans Thai\", ui-sans-serif, sans-serif;transition:background-color 150ms cubic-bezier(0.16, 1, 0.3, 1),transform 150ms cubic-bezier(0.16, 1, 0.3, 1);background:transparent;color:#f5f5f3;}.ds-button-ghost:hover{background:#242424}.ds-button-ghost:active{transform:translateY(1px)}.ds-button-ghost:focus-visible{outline:2px solid #fff;outline-offset:2px}.ds-button-ghost:disabled{opacity:.45;cursor:not-allowed;transform:none}"
+    },
+    {
+      "name": "Catalogue Search",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "Search by model name, product code or weight.",
+      "html": "<label class=\"ds-search-field\"><svg class=\"ds-search-icon\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M20 20l-3.5-3.5\"/></svg><input class=\"ds-search\" type=\"search\" aria-label=\"ค้นหารุ่น\" placeholder=\"ชื่อรุ่น รหัสสินค้า หรือเวต 4U\"></label>",
+      "css": ".ds-search-field{position:relative;display:block}.ds-search-icon{position:absolute;left:14px;top:12px;color:#b0b0ae;pointer-events:none}.ds-search{box-sizing:border-box;width:100%;min-height:44px;padding:0 12px 0 44px;border:1px solid #696969;border-radius:6px;background:#181818;color:#f5f5f3;font:400 .875rem/1.55 \"IBM Plex Sans Thai\", ui-sans-serif, sans-serif;transition:border-color 150ms cubic-bezier(0.16, 1, 0.3, 1)}.ds-search::placeholder{color:#b0b0ae}.ds-search:hover{border-color:#b0b0ae}.ds-search:focus{outline:2px solid #fff;outline-offset:2px;border-color:#f2f2f0}.ds-search:disabled{opacity:.5;cursor:not-allowed}"
+    },
+    {
+      "name": "Filter Chips",
+      "kind": "chip",
+      "refersTo": "filter-chip",
+      "description": "A pressed chip visibly narrows the equipment catalogue.",
+      "html": "<div class=\"ds-chip-group\" role=\"group\" aria-label=\"แนวการเล่น\"><button class=\"ds-chip\" aria-pressed=\"true\">ทุกแนวการเล่น</button><button class=\"ds-chip\" aria-pressed=\"false\">บุก</button><button class=\"ds-chip\" aria-pressed=\"false\">เร็ว</button></div>",
+      "css": ".ds-chip-group{display:flex;flex-wrap:wrap;gap:6px}.ds-chip{min-height:36px;padding:4px 12px;border:1px solid #414141;border-radius:6px;background:transparent;color:#d1d1cf;font:inherit;font:500 .875rem/1.55 \"IBM Plex Sans Thai\", ui-sans-serif, sans-serif;cursor:pointer;transition:background-color 180ms cubic-bezier(0.16, 1, 0.3, 1)}.ds-chip:hover{background:#222222}.ds-chip[aria-pressed=\"true\"]{background:#f2f2f0;color:#141414;border-color:#f2f2f0}.ds-chip:focus-visible{outline:2px solid #fff;outline-offset:3px}.ds-chip:active{border-color:#f2f2f0}@media(max-width:42rem){.ds-chip{min-height:40px;padding-inline:8px}}"
+    },
+    {
+      "name": "Primary Navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Three main routes with a white current-page underline.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"หน้า\"><a class=\"ds-tab\" aria-current=\"page\" href=\"#rackets\">ไม้แบด</a><a class=\"ds-tab\" href=\"#hot\">ไม้น่าสนใจ</a><a class=\"ds-tab\" href=\"#match\">จับคู่เอ็น</a><details class=\"ds-more\"><summary class=\"ds-tab\">อื่น ๆ</summary><div class=\"ds-menu\"><a class=\"ds-menu-link\" href=\"#strings\">เอ็น</a><a class=\"ds-menu-link\" href=\"#manage\">จัดการข้อมูล</a></div></details></nav>",
+      "css": ".ds-nav{display:flex;align-items:stretch;justify-content:center;gap:8px;min-height:66px;background:#0d0d0d;border-bottom:1px solid #414141;font-family:\"IBM Plex Sans Thai\", ui-sans-serif, sans-serif}.ds-tab{display:flex;align-items:center;justify-content:center;padding:0 12px;min-height:48px;color:#b0b0ae;text-decoration:none;font-size:1rem;font-weight:500;white-space:nowrap;border-bottom:2px solid transparent;box-sizing:border-box}.ds-tab[aria-current=\"page\"]{color:#f5f5f3;border-color:#f5f5f3;font-weight:600}.ds-tab:hover,.ds-menu-link:hover{background:#222222;color:#f5f5f3}.ds-tab:focus-visible,.ds-menu-link:focus-visible{outline:2px solid #fff;outline-offset:-2px}.ds-tab:active{background:#242424}.ds-more{position:relative}.ds-more summary{cursor:pointer;list-style:none;min-height:100%}.ds-more summary::after{content:\"\";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:-3px 0 0 4px}.ds-menu{position:absolute;right:0;top:calc(100% + 4px);min-width:160px;padding:4px;background:#181818;border:1px solid #414141;border-radius:6px;box-shadow:0 12px 28px rgb(0 0 0 / .35)}.ds-menu-link{display:flex;align-items:center;min-height:44px;padding:0 12px;font-size:.875rem;border-radius:6px;color:#b0b0ae;text-decoration:none}@media(max-width:42rem){.ds-nav{min-height:44px;gap:2px;justify-content:space-between}.ds-tab{min-height:44px;font-size:.875rem;padding-inline:9px}}"
+    },
+    {
+      "name": "Racket Catalogue Card",
+      "kind": "card",
+      "refersTo": "catalog-card",
+      "description": "A product listing with the real no-photo fallback and dedicated compare toggle.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-well\" aria-label=\"ไม่มีรูปสินค้า\">Ap</div><div class=\"ds-card-body\"><p class=\"ds-meta\">Apacs / 2022</p><h2 class=\"ds-model\"><button class=\"ds-model-link\" type=\"button\">Aero Light 700</button></h2><dl class=\"ds-specs\"><div><dt>เวต</dt><dd>—</dd></div><div><dt>สมดุล</dt><dd>หัวเบา</dd></div><div><dt>ก้าน</dt><dd>—</dd></div></dl><div class=\"ds-card-actions\"><b class=\"ds-price\">—</b><button class=\"ds-pick\" type=\"button\" aria-pressed=\"false\">+ เทียบ</button></div></div></article>",
+      "css": ".ds-card{box-sizing:border-box;max-width:275px;padding:7px;border:1px solid #414141;border-radius:7px;background:#181818;color:#f5f5f3;font:400 1rem/1.55 \"IBM Plex Sans Thai\", ui-sans-serif, sans-serif;transition:border-color 160ms cubic-bezier(0.16, 1, 0.3, 1)}.ds-card:hover{border-color:#b0b0ae}.ds-card:has(.ds-pick[aria-pressed=\"true\"]){border-color:#f2f2f0}.ds-well{display:grid;place-items:center;height:clamp(116px,11vw,156px);background:#eeeeec;border-radius:3px;color:#555;font:600 1.44rem Anuphan, \"IBM Plex Sans Thai\", ui-sans-serif, sans-serif;overflow:hidden}.ds-card-body{display:flex;flex-direction:column;gap:3px;padding:9px 6px 5px}.ds-meta{margin:0;color:#b0b0ae;font-size:.75rem;line-height:1.3}.ds-model{margin:0;font:700 1.075rem/1.3 Anuphan, \"IBM Plex Sans Thai\", ui-sans-serif, sans-serif}.ds-model-link{display:block;min-height:43px;padding:0;border:0;background:none;color:#f5f5f3;font:inherit;text-align:start;cursor:pointer}.ds-model-link:hover{text-decoration:underline;text-underline-offset:.18em}.ds-model-link::after{content:\"\";display:inline-block;width:.42em;height:.42em;margin-inline-start:.55em;border:solid #b0b0ae;border-width:1px 1px 0 0;transform:rotate(45deg);vertical-align:.15em}.ds-specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:4px 0 7px;padding:7px 0;border-block:1px solid #414141;line-height:1.3}.ds-specs>div+div{border-inline-start:1px solid #414141;padding-inline-start:7px}.ds-specs dt{font-size:.75rem;color:#b0b0ae}.ds-specs dd{margin:2px 0 0;font-size:.875rem}.ds-card-actions{display:flex;align-items:center;justify-content:space-between;gap:6px}.ds-price{font-size:1.22rem;font-weight:700;font-variant-numeric:tabular-nums}.ds-pick{min-height:40px;min-width:82px;padding:0 10px;border-radius:5px;background:transparent;border:1px solid #696969;color:#f5f5f3;font:500 .875rem \"IBM Plex Sans Thai\", ui-sans-serif, sans-serif;cursor:pointer}.ds-pick[aria-pressed=\"true\"]{background:#f2f2f0;color:#141414;border-color:#f2f2f0}.ds-model-link:focus-visible,.ds-pick:focus-visible{outline:2px solid #fff;outline-offset:3px}.ds-pick:hover{border-color:#f2f2f0}.ds-pick:active{transform:translateY(1px)}@media(max-width:42rem){.ds-card{padding:5px}.ds-model{font-size:.95rem}.ds-well{height:clamp(120px,35vw,160px)}.ds-pick{min-height:44px;min-width:0;padding-inline:9px}}"
+    },
+    {
+      "name": "Comparison Dock",
+      "kind": "custom",
+      "refersTo": "compare-dock",
+      "description": "The desktop comparison workspace in its empty selection state.",
+      "html": "<aside class=\"ds-dock\"><div class=\"ds-dock-heading\"><div><h2>รายการเปรียบเทียบ</h2><p>เลือกแล้ว 0 จาก 3 รุ่น</p></div><button class=\"ds-dock-clear\" type=\"button\" disabled>ล้าง</button></div><button class=\"ds-dock-empty\" type=\"button\">+ เลือกไม้จากรายการ</button><div class=\"ds-chart-area\"><div class=\"ds-chart-heading\"><h3>กราฟเปรียบเทียบไม้</h3><span>คะแนน 0–10</span></div><svg class=\"ds-chart\" viewBox=\"-70 0 440 300\" role=\"img\" aria-label=\"กราฟเรดาร์\"><polygon points=\"150.0,58.0 221.9,92.6 239.7,170.5 189.9,232.9 110.1,232.9 60.3,170.5 78.1,92.6\" fill=\"#222222\" stroke=\"#414141\"/><polygon points=\"150.0,81.0 203.9,107.0 217.3,165.4 179.9,212.2 120.1,212.2 82.7,165.4 96.1,107.0\" fill=\"none\" stroke=\"#414141\"/><polygon points=\"150.0,104.0 186.0,121.3 194.8,160.2 170.0,191.4 130.0,191.4 105.2,160.2 114.0,121.3\" fill=\"none\" stroke=\"#414141\"/><polygon points=\"150.0,127.0 168.0,135.7 172.4,155.1 160.0,170.7 140.0,170.7 127.6,155.1 132.0,135.7\" fill=\"none\" stroke=\"#414141\"/><line x1=\"150\" y1=\"150\" x2=\"150.0\" y2=\"58.0\" stroke=\"#414141\"/><text x=\"150.0\" y=\"39.6\" text-anchor=\"middle\" dominant-baseline=\"middle\">พลังตบ</text><line x1=\"150\" y1=\"150\" x2=\"221.9\" y2=\"92.6\" stroke=\"#414141\"/><text x=\"236.3\" y=\"81.2\" text-anchor=\"start\" dominant-baseline=\"middle\">ความคล่องตัว</text><line x1=\"150\" y1=\"150\" x2=\"239.7\" y2=\"170.5\" stroke=\"#414141\"/><text x=\"257.6\" y=\"174.6\" text-anchor=\"start\" dominant-baseline=\"middle\">ควบคุม</text><line x1=\"150\" y1=\"150\" x2=\"189.9\" y2=\"232.9\" stroke=\"#414141\"/><text x=\"197.9\" y=\"249.5\" text-anchor=\"start\" dominant-baseline=\"middle\">ตีง่าย</text><line x1=\"150\" y1=\"150\" x2=\"110.1\" y2=\"232.9\" stroke=\"#414141\"/><text x=\"102.1\" y=\"249.5\" text-anchor=\"end\" dominant-baseline=\"middle\">รับเอ็นตึง</text><line x1=\"150\" y1=\"150\" x2=\"60.3\" y2=\"170.5\" stroke=\"#414141\"/><text x=\"42.4\" y=\"174.6\" text-anchor=\"end\" dominant-baseline=\"middle\">หน้าไม้ไว</text><line x1=\"150\" y1=\"150\" x2=\"78.1\" y2=\"92.6\" stroke=\"#414141\"/><text x=\"63.7\" y=\"81.2\" text-anchor=\"end\" dominant-baseline=\"middle\">ต้องมีพื้นฐาน</text></svg><p>เลือกไม้เพื่อดูกราฟบุคลิก</p></div><button class=\"ds-dock-go\" type=\"button\" disabled>ดูสเปกไม้</button></aside>",
+      "css": ".ds-dock{display:grid;gap:14px;box-sizing:border-box;max-width:360px;min-width:0;padding:17px;border:1px solid #414141;border-radius:7px;background:#181818;color:#f5f5f3;font:400 .875rem/1.55 \"IBM Plex Sans Thai\", ui-sans-serif, sans-serif}.ds-dock-heading,.ds-chart-heading{display:flex;align-items:start;justify-content:space-between;gap:8px}.ds-dock-heading h2{margin:0;font:700 1.3rem/1.3 Anuphan, \"IBM Plex Sans Thai\", ui-sans-serif, sans-serif}.ds-dock-heading p{margin:4px 0 0;color:#b0b0ae}.ds-dock-clear{min-height:32px;padding:0 5px;border:0;background:transparent;text-decoration:underline;text-underline-offset:3px;color:#b0b0ae;font:inherit;cursor:pointer}.ds-dock-empty{min-height:43px;border:1px dashed #696969;border-radius:4px;background:transparent;color:#b0b0ae;font:inherit;text-align:left;padding-inline:12px;cursor:pointer}.ds-dock-empty:hover{color:#f5f5f3;border-color:#f5f5f3}.ds-chart-area{border-top:1px solid #414141;padding-top:14px}.ds-chart-heading{align-items:baseline;gap:6px}.ds-chart-heading h3{font-size:1rem;font-weight:600;margin:0}.ds-chart-heading span,.ds-chart-area p{color:#b0b0ae;font-size:.75rem}.ds-chart{display:block;width:100%;margin:5px auto 0}.ds-chart text{font:400 17px \"IBM Plex Sans Thai\", ui-sans-serif, sans-serif;fill:#d1d1cf}.ds-chart-area p{text-align:center;margin:5px 0 0}.ds-dock-go{min-height:44px;border:0;border-radius:5px;background:#f2f2f0;color:#141414;font:600 1rem \"IBM Plex Sans Thai\", ui-sans-serif, sans-serif;cursor:pointer}.ds-dock-go:hover{background:#c7c7c5}.ds-dock-go:disabled,.ds-dock-clear:disabled{opacity:.45;cursor:not-allowed}.ds-dock-empty:focus-visible,.ds-dock-clear:focus-visible,.ds-dock-go:focus-visible{outline:2px solid #fff;outline-offset:2px}.ds-dock-empty:active{background:#242424}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Black Studio",
+    "overview": "RacketS feels like a premium equipment catalogue and a precise comparison tool. Matte black and graphite form a quiet backdrop for real product photography, readable figures and compact Thai typography. A bright photograph well gives each model a recognizable silhouette at a glance.\n\nWhite actions indicate the next step and the selected state. Grayscale borders, tidy specification columns and pattern-coded chart series give even high-density comparisons a clear reading order. Desktop and mobile share the same material character and visual hierarchy.",
+    "keyCharacteristics": [
+      "Matte black canvas, graphite surfaces and silver hairlines.",
+      "Bright neutral product wells and naturally colored equipment photography.",
+      "Compact Thai humanist type and tabular figures.",
+      "Low-radius rectangular controls and continuous comparison series identity.",
+      "Responsive catalogue grid with a persistent selection surface."
+    ],
+    "rules": [
+      {
+        "name": "The Series Identity Rule",
+        "body": "Keep pick order consistent across the catalogue's selected borders, dock keys, comparison cards and charts. The first series is `#f2f2f0` solid, the second is `#b5b5b5` dashed (`8 5` in the radar), and the third is `#888888` dotted (`2 4` in the radar). Selected borders on the floating tray use the same full perimeter pattern. Text identifies the associated model, and missing metrics leave a visible gap.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do use `#0d0d0d`, `#181818` and `#242424` to establish primary, panel and nested surfaces.",
+      "Do retain natural product photography on `#eeeeec` wells with contained fit.",
+      "Do reserve action white for real actions and selection states, with a visible 2px focus outline for keyboard interaction.",
+      "Do use Anuphan headings, IBM Plex Sans Thai body text and tabular figures for comparable values.",
+      "Do maintain the solid, dashed and dotted series identities from selection through charts and comparison details.",
+      "Do maintain the compact 8px and 12px spacing rhythm for repeated equipment and specification content."
+    ],
+    "donts": [
+      "Don't introduce decorative accent hues into the black-and-white control palette.",
+      "Don't crop product silhouettes to fill their image wells.",
+      "Don't apply a floating-card shadow to every catalogue record or primary button.",
+      "Don't remove visible series patterns or labels when presenting equipment comparisons.",
+      "Don't hide focus feedback or animation preferences in compact layouts."
+    ]
+  }
+}
